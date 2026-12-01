@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
 import Button from "@/Pages/Admin/Components/Button";
@@ -46,23 +48,31 @@ const Mahasiswa = () => {
 
     // return false = gagal, supaya modal tidak menutup
     const handleSubmit = (formData) => {
+        if (!formData.nim || !formData.nama) {
+            toastError("NIM dan Nama wajib diisi");
+            return false;
+        }
         if (selectedMahasiswa) {
-            updateMahasiswa(selectedMahasiswa.nim, formData);
+            confirmUpdate(() => {
+                updateMahasiswa(selectedMahasiswa.nim, formData);
+                toastSuccess("Data berhasil diperbarui");
+            });
             return true;
         }
-
         if (mahasiswa.some((m) => m.nim === formData.nim)) {
-            alert("NIM sudah terdaftar!");
+            toastError("NIM sudah terdaftar!");
             return false;
         }
         storeMahasiswa(formData);
+        toastSuccess("Data berhasil ditambahkan");
         return true;
     };
 
     const handleDelete = (nim) => {
-        if (confirm("Yakin ingin hapus data ini?")) {
+        confirmDelete(() => {
             deleteMahasiswa(nim);
-        }
+            toastSuccess("Data berhasil dihapus");
+        });
     };
 
     return (
