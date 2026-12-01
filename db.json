@@ -1,0 +1,83 @@
+{
+  "dosen": [
+    {
+      "id": 1,
+      "nidn": "0611078801",
+      "nama": "Budi Santoso",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 2,
+      "nidn": "0622058502",
+      "nama": "Siti Rahmawati",
+      "email": "siti@dosen.id",
+      "status": true
+    },
+    {
+      "id": 3,
+      "nidn": "0630098003",
+      "nama": "Heribertus Himawan",
+      "email": "himawan@dosen.id",
+      "status": false
+    }
+  ],
+  "mahasiswa": [
+    {
+      "id": 1,
+      "nim": "20211001",
+      "nama": "Budi Santoso",
+      "status": true
+    },
+    {
+      "id": 2,
+      "nim": "20211002",
+      "nama": "Siti Aminah",
+      "status": true
+    },
+    {
+      "id": 3,
+      "nim": "20211003",
+      "nama": "Ahmad Fauzi",
+      "status": false
+    }
+  ],
+  "matakuliah": [
+    {
+      "id": 1,
+      "kode": "TI101",
+      "nama": "Pemrograman Sisi Server",
+      "sks": 3,
+      "semester": 4,
+      "dosenId": 1
+    },
+    {
+      "id": 2,
+      "kode": "TI102",
+      "nama": "Sistem Informasi",
+      "sks": 3,
+      "semester": 5,
+      "dosenId": 2
+    }
+  ],
+  "user": [
+    {
+      "id": 1,
+      "name": "Admin 1",
+      "email": "admin@mail.com",
+      "password": "123456"
+    },
+    {
+      "id": 2,
+      "name": "Mahasiswa 1",
+      "email": "mahasiswa@mail.com",
+      "password": "mahasiswa123"
+    },
+    {
+      "name": "RAFLY RAMADHANI",
+      "email": "111202416066@mhs.dinus.ac.id",
+      "password": "123456",
+      "id": 3
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import Button from "@/Pages/Admin/Components/Button";
 
 const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail }) => {
-    const handleDelete = (nim) => { 
-        onDelete(nim);
+    const handleDelete = (id) => { 
+        onDelete(id);
     };
 
     return (
@@ -18,7 +18,7 @@ const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail }) =
             <tbody>
                 {mahasiswa.map((mhs, index) => (
                     <tr
-                        key={mhs.nim}
+                        key={mhs.id}
                         className={index % 2 === 0 ? "bg-white" : "bg-gray-100"}
                     >
                         <td className="py-2 px-4">{mhs.nim}</td>
@@ -42,7 +42,7 @@ const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail }) =
                             <Button
                                 size="sm"
                                 variant="danger"
-                                onClick={() => handleDelete(mhs.nim)}
+                                onClick={() => handleDelete(mhs.id)}
                             >
                                 Hapus
                             </Button>

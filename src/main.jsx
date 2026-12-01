@@ -8,8 +8,11 @@ import './App.css'
 import AuthLayout from "@/Pages/Auth/AuthLayout";
 import AdminLayout from "@/Pages/Admin/AdminLayout";
 import ProtectedRoute from "@/Pages/Admin/Components/ProtectedRoute";
+import Dosen from "@/Pages/Admin/Dosen/Dosen";
+import Matakuliah from "@/Pages/Admin/Matakuliah/Matakuliah";
 
 import Login from "@/Pages/Auth/Login/Login";
+import Register from "@/Pages/Auth/Register/Register";
 import Dashboard from "@/Pages/Admin/Dashboard/Dashboard";
 import Mahasiswa from "@/Pages/Admin/Mahasiswa/Mahasiswa";
 import MahasiswaDetail from "@/Pages/Admin/MahasiswaDetail/MahasiswaDetail";
@@ -22,7 +25,15 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <Navigate to="/login" replace />,
+      },
+      {
+        path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/register",
+        element: <Register />,
       },
     ],
   },
@@ -43,6 +54,14 @@ const router = createBrowserRouter([
         element: <Dashboard />,
       },
       {
+        path: "dosen",
+        element: <Dosen />
+      },
+      {
+        path: "matakuliah",
+        element: <Matakuliah />
+      },
+      {
         path: "mahasiswa",
         children: [
           {
@@ -50,7 +69,7 @@ const router = createBrowserRouter([
             element: <Mahasiswa />,
           },
           {
-            path: ":nim",
+            path: ":id",
             element: <MahasiswaDetail />,
           },
         ],

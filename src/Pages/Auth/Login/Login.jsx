@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers"; 
+import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { login } from "@/Utils/Apis/AuthApi";
 
 import Input from "@/Pages/Auth/Components/Input";
 import Label from "@/Pages/Auth/Components/Label";
@@ -9,8 +10,6 @@ import Link from "@/Pages/Auth/Components/Link";
 import Card from "@/Pages/Auth/Components/Card";
 import Heading from "@/Pages/Auth/Components/Heading";
 import Form from "@/Pages/Auth/Components/Form";
-
-import { dummyUser } from "@/Data/Dummy";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -24,16 +23,17 @@ const Login = () => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const { email, password } = form;
 
-        if (email === dummyUser.email && password === dummyUser.password) {
-            localStorage.setItem("user", JSON.stringify(dummyUser));
-            toastSuccess("Login berhasil"); 
+        try {
+            const user = await login(email, password);
+            localStorage.setItem("user", JSON.stringify(user));
+            toastSuccess("Login berhasil");
             navigate("/admin/dashboard");
-        } else {
-            toastError("Email atau password salah!"); 
+        } catch (error) {
+            toastError("Email atau password salah!");
         }
     };
 
@@ -77,7 +77,7 @@ const Login = () => {
                 </Button>
             </Form>
             <p className="text-sm text-center text-gray-600 mt-4">
-                Belum punya akun? <Link href="#">Daftar</Link>
+                Belum punya akun? <Link href="/register">Daftar</Link>
             </p>
         </Card>
     );

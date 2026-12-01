@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "kode": "TI101",
+        "nama": "Pemrograman Sisi Server",
+        "sks": 3,
+        "semester": 4,
+        "dosenId": 1
+    },
+    {
+        "id": 2,
+        "kode": "TI102",
+        "nama": "Sistem Informasi",
+        "sks": 3,
+        "semester": 5,
+        "dosenId": 2
+    }
+]

@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
+import { getAllMahasiswa, storeMahasiswa, updateMahasiswa, deleteMahasiswa, } from "@/Utils/Apis/MahasiswaApi";
+
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
 import Button from "@/Pages/Admin/Components/Button";
 import MahasiswaTable from "@/Pages/Admin/Mahasiswa/MahasiswaTable";
 import MahasiswaModal from "@/Pages/Admin/Mahasiswa/MahasiswaModal";
-import { mahasiswaList } from "@/Data/Dummy";
 
 const Mahasiswa = () => {
     const navigate = useNavigate();
@@ -16,25 +17,18 @@ const Mahasiswa = () => {
     const [selectedMahasiswa, setSelectedMahasiswa] = useState(null);
     const [isModalOpen, setModalOpen] = useState(false);
 
-    // simulasi fetch data (nanti bisa diganti API)
+    const fetchMahasiswa = async () => {
+        try {
+            const res = await getAllMahasiswa();
+            setMahasiswa(res.data);
+        } catch (error) {
+            toastError("Gagal mengambil data mahasiswa");
+        }
+    };
+
     useEffect(() => {
-        const timer = setTimeout(() => setMahasiswa(mahasiswaList), 500);
-        return () => clearTimeout(timer);
+        fetchMahasiswa();
     }, []);
-
-    const storeMahasiswa = (newData) => {
-        setMahasiswa((prev) => [...prev, newData]);
-    };
-
-    const updateMahasiswa = (nim, newData) => {
-        setMahasiswa((prev) =>
-            prev.map((mhs) => (mhs.nim === nim ? { ...mhs, ...newData } : mhs))
-        );
-    };
-
-    const deleteMahasiswa = (nim) => {
-        setMahasiswa((prev) => prev.filter((mhs) => mhs.nim !== nim));
-    };
 
     const openAddModal = () => {
         setSelectedMahasiswa(null);
@@ -47,15 +41,20 @@ const Mahasiswa = () => {
     };
 
     // return false = gagal, supaya modal tidak menutup
-    const handleSubmit = (formData) => {
+    const handleSubmit = async (formData) => {
         if (!formData.nim || !formData.nama) {
             toastError("NIM dan Nama wajib diisi");
             return false;
         }
         if (selectedMahasiswa) {
-            confirmUpdate(() => {
-                updateMahasiswa(selectedMahasiswa.nim, formData);
-                toastSuccess("Data berhasil diperbarui");
+            confirmUpdate(async () => {
+                try {
+                    await updateMahasiswa(selectedMahasiswa.nim, formData);
+                    toastSuccess("Data berhasil diperbarui");
+                    fetchMahasiswa();
+                } catch (error) {
+                    toastError("Gagal memperbarui data mahasiswa");
+                }
             });
             return true;
         }
@@ -63,15 +62,26 @@ const Mahasiswa = () => {
             toastError("NIM sudah terdaftar!");
             return false;
         }
-        storeMahasiswa(formData);
-        toastSuccess("Data berhasil ditambahkan");
-        return true;
+        try{
+            await storeMahasiswa(formData);
+            toastSuccess("Data berhasil ditambahkan");
+            fetchMahasiswa();
+            return true;
+        } catch (error) {
+            toastError("Gagal menambahkan data mahasiswa");
+            return false;
+        }
     };
 
-    const handleDelete = (nim) => {
-        confirmDelete(() => {
-            deleteMahasiswa(nim);
-            toastSuccess("Data berhasil dihapus");
+    const handleDelete = (id) => {
+        confirmDelete(async () => {
+            try {
+                await deleteMahasiswa(id);
+                toastSuccess("Data berhasil dihapus");
+                fetchMahasiswa();
+            } catch (error) {
+                toastError("Gagal menghapus data mahasiswa");
+            }
         });
     };
 

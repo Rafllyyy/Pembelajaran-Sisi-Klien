@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "nidn": "0611078801",
+        "nama": "Budi Santoso",
+        "email": "budi@dosen.id",
+        "status": true
+    },
+    {
+        "id": 2,
+        "nidn": "0622058502",
+        "nama": "Siti Rahmawati",
+        "email": "siti@dosen.id",
+        "status": true
+    },
+    {
+        "id": 3,
+        "nidn": "0630098003",
+        "nama": "Heribertus Himawan",
+        "email": "himawan@dosen.id",
+        "status": false
+    }
+]
