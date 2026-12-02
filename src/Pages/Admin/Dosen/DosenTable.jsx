@@ -1,6 +1,8 @@
 import Button from "@/Pages/Admin/Components/Button";
 
-const DosenTable = ({ dosen = [], openEditModal, onDelete }) => {
+const DosenTable = ({ dosen = [], openEditModal, onDelete, canUpdate, canDelete }) => {
+    const showAction = canUpdate || canDelete;
+
     return (
         <table className="w-full text-sm text-gray-700">
             <thead className="bg-blue-600 text-white">
@@ -9,7 +11,9 @@ const DosenTable = ({ dosen = [], openEditModal, onDelete }) => {
                     <th className="py-2 px-4 text-left">Nama</th>
                     <th className="py-2 px-4 text-left">Email</th>
                     <th className="py-2 px-4 text-center">Status</th>
-                    <th className="py-2 px-4 text-center">Aksi</th>
+                    {showAction && (
+                        <th className="py-2 px-4 text-center">Aksi</th>
+                    )}
                 </tr>
             </thead>
             <tbody>
@@ -28,14 +32,20 @@ const DosenTable = ({ dosen = [], openEditModal, onDelete }) => {
                         <td className="py-2 px-4 text-center">
                             {d.status ? "Aktif" : "Tidak Aktif"}
                         </td>
-                        <td className="py-2 px-4 text-center space-x-2">
-                            <Button size="sm" variant="warning" onClick={() => openEditModal(d)}>
-                                Edit
-                            </Button>
-                            <Button size="sm" variant="danger" onClick={() => onDelete(d.id)}>
-                                Hapus
-                            </Button>
-                        </td>
+                        {showAction && (
+                            <td className="py-2 px-4 text-center space-x-2">
+                                {canUpdate && (
+                                    <Button size="sm" variant="warning" onClick={() => openEditModal(d)}>
+                                        Edit
+                                    </Button>
+                                )}
+                                {canDelete && (
+                                <Button size="sm" variant="danger" onClick={() => onDelete(d.id)}>
+                                    Hapus
+                                </Button>
+                                )}
+                            </td>
+                        )}
                     </tr>
                 ))}
             </tbody>

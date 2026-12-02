@@ -2,14 +2,13 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { Navigate, createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "@/Utils/Contexts/AuthContext";
 
 import './App.css'
 
 import AuthLayout from "@/Pages/Auth/AuthLayout";
 import AdminLayout from "@/Pages/Admin/AdminLayout";
 import ProtectedRoute from "@/Pages/Admin/Components/ProtectedRoute";
-import Dosen from "@/Pages/Admin/Dosen/Dosen";
-import Matakuliah from "@/Pages/Admin/Matakuliah/Matakuliah";
 
 import Login from "@/Pages/Auth/Login/Login";
 import Register from "@/Pages/Auth/Register/Register";
@@ -17,6 +16,9 @@ import Dashboard from "@/Pages/Admin/Dashboard/Dashboard";
 import Mahasiswa from "@/Pages/Admin/Mahasiswa/Mahasiswa";
 import MahasiswaDetail from "@/Pages/Admin/MahasiswaDetail/MahasiswaDetail";
 import PageNotFound from "@/Pages/Error/PageNotFound";
+import Users from "@/Pages/Admin/Users/Users";
+import Dosen from "@/Pages/Admin/Dosen/Dosen";
+import Matakuliah from "@/Pages/Admin/Matakuliah/Matakuliah";
 
 const router = createBrowserRouter([
   {
@@ -54,12 +56,16 @@ const router = createBrowserRouter([
         element: <Dashboard />,
       },
       {
-        path: "dosen",
-        element: <Dosen />
+        element: <ProtectedRoute permission="users.page" />,
+        children: [{ path: "users", element: <Users /> }],
       },
       {
-        path: "matakuliah",
-        element: <Matakuliah />
+        element: <ProtectedRoute permission="dosen.page" />,
+        children: [{ path: "dosen", element: <Dosen /> }],
+      },
+      {
+        element: <ProtectedRoute permission="matakuliah.page" />,
+        children: [{ path: "matakuliah", element: <Matakuliah /> }],
       },
       {
         path: "mahasiswa",
@@ -84,7 +90,9 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <Toaster position="top-right" />
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <Toaster position="top-right" />
+      <RouterProvider router={router} />
+    </AuthProvider>
   </React.StrictMode>
 );

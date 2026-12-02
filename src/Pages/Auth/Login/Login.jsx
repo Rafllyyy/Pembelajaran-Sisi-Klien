@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
 import { login } from "@/Utils/Apis/AuthApi";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 
 import Input from "@/Pages/Auth/Components/Input";
 import Label from "@/Pages/Auth/Components/Label";
@@ -18,6 +19,10 @@ const Login = () => {
         email: "",
         password: "",
     });
+    const { user, setUser } = useAuthStateContext();
+    if (user) {
+        return <Navigate to="/admin/dashboard" replace />;
+    }
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -29,7 +34,7 @@ const Login = () => {
 
         try {
             const user = await login(email, password);
-            localStorage.setItem("user", JSON.stringify(user));
+            setUser(user);
             toastSuccess("Login berhasil");
             navigate("/admin/dashboard");
         } catch (error) {

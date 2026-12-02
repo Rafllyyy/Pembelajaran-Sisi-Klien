@@ -5,6 +5,7 @@ import {
     getAllMatakuliah, storeMatakuliah, updateMatakuliah, deleteMatakuliah,
 } from "@/Utils/Apis/MatakuliahApi";
 import { getAllDosen } from "@/Utils/Apis/DosenApi";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
@@ -13,6 +14,9 @@ import MatakuliahTable from "@/Pages/Admin/Matakuliah/MatakuliahTable";
 import MatakuliahModal from "@/Pages/Admin/Matakuliah/MatakuliahModal";
 
 const Matakuliah = () => {
+    const { user } = useAuthStateContext();
+    const can = (action) => user.permission.includes(`matakuliah.${action}`);
+
     const [matakuliah, setMatakuliah] = useState([]);
     const [dosen, setDosen] = useState([]);
     const [selectedMatakuliah, setSelectedMatakuliah] = useState(null);
@@ -32,7 +36,8 @@ const Matakuliah = () => {
     };
 
     useEffect(() => {
-        fetchData();
+        if (can("read")) fetchData();
+        else setLoading(false);
     }, []);
 
     const openAddModal = () => {
@@ -96,10 +101,13 @@ const Matakuliah = () => {
             <Card>
                 <div className="flex justify-between items-center mb-4">
                     <Heading as="h2" className="mb-0 text-left">Daftar Mata Kuliah</Heading>
-                    <Button onClick={openAddModal}>+ Tambah Mata Kuliah</Button>
+                    {can("create") && (
+                        <Button onClick={openAddModal}>+ Tambah Mata Kuliah</Button>
+                    )}
                 </div>
-
-                {loading ? (
+                {!can("read") ? (
+                    <p className="text-center text-gray-500">Kamu tidak punya izin untuk melihat data ini.</p>
+                ) : loading ? (
                     <p className="text-center">Memuat data...</p>
                 ) : (
                     <MatakuliahTable
@@ -107,6 +115,8 @@ const Matakuliah = () => {
                         dosen={dosen}
                         openEditModal={openEditModal}
                         onDelete={handleDelete}
+                        canUpdate={can("update")}
+                        canDelete={can("delete")}
                     />
                 )}
             </Card>

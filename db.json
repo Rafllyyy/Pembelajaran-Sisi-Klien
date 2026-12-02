@@ -65,19 +65,57 @@
       "id": 1,
       "name": "Admin 1",
       "email": "admin@mail.com",
-      "password": "123456"
+      "password": "123456",
+      "role": "admin",
+      "permission": [
+        "dashboard.page",
+        "mahasiswa.page",
+        "mahasiswa.read",
+        "mahasiswa.create",
+        "mahasiswa.update",
+        "mahasiswa.delete",
+        "dosen.page",
+        "dosen.read",
+        "dosen.create",
+        "dosen.update",
+        "dosen.delete",
+        "matakuliah.page",
+        "matakuliah.read",
+        "matakuliah.create",
+        "matakuliah.update",
+        "matakuliah.delete",
+        "users.page",
+        "users.create",
+        "users.read",
+        "users.update",
+        "users.delete"
+      ]
     },
     {
       "id": 2,
       "name": "Mahasiswa 1",
       "email": "mahasiswa@mail.com",
-      "password": "mahasiswa123"
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "permission": [
+        "dashboard.page",
+        "matakuliah.page",
+        "matakuliah.read"
+      ]
     },
     {
-      "name": "RAFLY RAMADHANI",
-      "email": "111202416066@mhs.dinus.ac.id",
-      "password": "123456",
-      "id": 3
+      "id": 3,
+      "name": "Dosen 1",
+      "email": "dosen@mail.com",
+      "password": "dosen123",
+      "role": "dosen",
+      "permission": [
+        "dashboard.page",
+        "mahasiswa.page",
+        "mahasiswa.read",
+        "matakuliah.page",
+        "matakuliah.read"
+      ]
     }
   ]
 }

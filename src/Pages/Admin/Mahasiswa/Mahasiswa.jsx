@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
 import { getAllMahasiswa, storeMahasiswa, updateMahasiswa, deleteMahasiswa, } from "@/Utils/Apis/MahasiswaApi";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
@@ -12,10 +13,13 @@ import MahasiswaModal from "@/Pages/Admin/Mahasiswa/MahasiswaModal";
 
 const Mahasiswa = () => {
     const navigate = useNavigate();
+    const { user } = useAuthStateContext();
+    const can = (action) => user.permission.includes(`mahasiswa.${action}`);
 
     const [mahasiswa, setMahasiswa] = useState([]);
     const [selectedMahasiswa, setSelectedMahasiswa] = useState(null);
     const [isModalOpen, setModalOpen] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     const fetchMahasiswa = async () => {
         try {
@@ -23,11 +27,14 @@ const Mahasiswa = () => {
             setMahasiswa(res.data);
         } catch (error) {
             toastError("Gagal mengambil data mahasiswa");
+        } finally {
+            setLoading(false);
         }
     };
 
     useEffect(() => {
-        fetchMahasiswa();
+        if (can("read")) fetchMahasiswa();
+        else setLoading(false);
     }, []);
 
     const openAddModal = () => {
@@ -62,7 +69,7 @@ const Mahasiswa = () => {
             toastError("NIM sudah terdaftar!");
             return false;
         }
-        try{
+        try {
             await storeMahasiswa(formData);
             toastSuccess("Data berhasil ditambahkan");
             fetchMahasiswa();
@@ -90,15 +97,24 @@ const Mahasiswa = () => {
             <Card>
                 <div className="flex justify-between items-center mb-4">
                     <Heading as="h2" className="mb-0 text-left">Daftar Mahasiswa</Heading>
-                    <Button onClick={() => openAddModal()}>+ Tambah Mahasiswa</Button>
+                    {can("create") && (
+                        <Button onClick={() => openAddModal()}>+ Tambah Mahasiswa</Button>
+                    )}
                 </div>
-
-                <MahasiswaTable
-                    mahasiswa={mahasiswa}
-                    openEditModal={openEditModal}
-                    onDelete={handleDelete}
-                    onDetail={(nim) => navigate(`/admin/mahasiswa/${nim}`)}
-                />
+                {!can("read") ? (
+                    <p className="text-center text-gray-500">Kamu tidak punya izin untuk melihat data ini.</p>
+                ) : loading ? (
+                    <p className="text-center">Memuat data...</p>
+                ) : (
+                    <MahasiswaTable
+                        mahasiswa={mahasiswa}
+                        openEditModal={openEditModal}
+                        onDelete={handleDelete}
+                        onDetail={(nim) => navigate(`/admin/mahasiswa/${nim}`)}
+                        canUpdate={can("update")}
+                        canDelete={can("delete")}
+                    />
+                )}
             </Card>
 
             <MahasiswaModal
