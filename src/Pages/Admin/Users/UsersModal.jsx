@@ -1,35 +1,44 @@
 import { useState, useEffect } from "react";
 import Label from "@/Pages/Admin/Components/Label";
-import Button from "@/Pages/Admin/Components/Button";
 import Input from "@/Pages/Admin/Components/Input";
+import Button from "@/Pages/Admin/Components/Button";
 import { ROLES, ROLE_PRESETS, PERMISSION_GROUPS, ACTION_LABEL } from "@/Utils/Constants/Permissions";
 
 const emptyForm = { name: "", email: "", password: "" };
 
-const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
+const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser, mahasiswa = [], users = [] }) => {
     const isEdit = Boolean(selectedUser);
 
     const [form, setForm] = useState(emptyForm);
     const [role, setRole] = useState("mahasiswa");
     const [permission, setPermission] = useState(ROLE_PRESETS.mahasiswa);
-    const [error, setError] = useState("");
+    const [mahasiswaId, setMahasiswaId] = useState("");
+    const [errors, setErrors] = useState({});
 
     useEffect(() => {
         if (!isModalOpen) return;
         if (selectedUser) {
             setRole(selectedUser.role);
             setPermission(selectedUser.permission ?? []);
+            setMahasiswaId(selectedUser.mahasiswaId ? String(selectedUser.mahasiswaId) : "");
         } else {
             setForm(emptyForm);
             setRole("mahasiswa");
             setPermission(ROLE_PRESETS.mahasiswa);
+            setMahasiswaId("");
         }
-        setError({});
+        setErrors({});
     }, [selectedUser, isModalOpen]);
+
+    // mahasiswa yang belum tertaut ke akun lain (akun yang sedang diedit tidak dihitung)
+    const sudahDitautkan = users
+        .filter((u) => u.mahasiswaId && u.id !== selectedUser?.id)
+        .map((u) => u.mahasiswaId);
+    const mahasiswaOptions = mahasiswa.filter((m) => !sudahDitautkan.includes(m.id));
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
-        setError({ ...error, [e.target.name]: "" });
+        setErrors({ ...errors, [e.target.name]: "" });
     };
 
     // ganti role -> permission diisi ulang dari template role, lalu bisa diubah manual
@@ -37,7 +46,7 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
         const newRole = e.target.value;
         setRole(newRole);
         setPermission(ROLE_PRESETS[newRole] ?? []);
-        setError({ ...error, permission: "" });
+        setErrors({ ...errors, permission: "", mahasiswaId: "" });
     };
 
     const togglePermission = (group, action) => {
@@ -54,7 +63,7 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
             next.add(`${group.key}.page`);
         }
         setPermission([...next]);
-        setError({ ...error, permission: "" });
+        setErrors({ ...errors, permission: "" });
     };
 
     const validate = () => {
@@ -66,6 +75,7 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
             if (!form.password) err.password = "Password wajib diisi";
             else if (form.password.length < 6) err.password = "Password minimal 6 karakter";
         }
+        if (role === "mahasiswa" && !mahasiswaId) err.mahasiswaId = "Pilih data mahasiswa untuk akun ini";
         if (permission.length === 0) err.permission = "Pilih minimal satu permission";
         return err;
     };
@@ -74,13 +84,21 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
         e.preventDefault();
         const err = validate();
         if (Object.keys(err).length > 0) {
-            setError(err);
+            setErrors(err);
             return;
         }
 
+        // role mahasiswa -> simpan tautan; role lain -> lepas tautan lama kalau ada
+        const tautan =
+            role === "mahasiswa"
+                ? { mahasiswaId: Number(mahasiswaId) }
+                : isEdit && selectedUser.mahasiswaId
+                ? { mahasiswaId: null }
+                : {};
+
         const payload = isEdit
-            ? { role, permission }
-            : { name: form.name.trim(), email: form.email.trim(), password: form.password, role, permission };
+            ? { role, permission, ...tautan }
+            : { name: form.name.trim(), email: form.email.trim(), password: form.password, role, permission, ...tautan };
 
         const success = await onSubmit(payload);
         if (success !== false) onClose();
@@ -105,17 +123,17 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
                             <div>
                                 <Label htmlFor="name">Nama</Label>
                                 <Input id="name" name="name" value={form.name} onChange={handleChange} />
-                                {error.name && <p className="text-red-500 text-sm mt-1">{error.name}</p>}
+                                {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
                             </div>
                             <div>
                                 <Label htmlFor="email">Email</Label>
                                 <Input id="email" name="email" type="email" value={form.email} onChange={handleChange} />
-                                {error.email && <p className="text-red-500 text-sm mt-1">{error.email}</p>}
+                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                             </div>
                             <div>
                                 <Label htmlFor="password">Password</Label>
                                 <Input id="password" name="password" type="password" value={form.password} onChange={handleChange} />
-                                {error.password && <p className="text-red-500 text-sm mt-1">{error.password}</p>}
+                                {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password}</p>}
                             </div>
                         </>
                     )}
@@ -132,6 +150,29 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
                             Mengganti role akan mengisi ulang permission sesuai template role tersebut.
                         </p>
                     </div>
+
+                    {role === "mahasiswa" && (
+                        <div>
+                            <Label htmlFor="mahasiswaId">Data Mahasiswa</Label>
+                            <select id="mahasiswaId" value={mahasiswaId}
+                                onChange={(e) => {
+                                    setMahasiswaId(e.target.value);
+                                    setErrors({ ...errors, mahasiswaId: "" });
+                                }}
+                                className="w-full border border-gray-300 rounded-md p-2">
+                                <option value="">-- Pilih data mahasiswa --</option>
+                                {mahasiswaOptions.map((m) => (
+                                    <option key={m.id} value={m.id}>
+                                        {m.nim} - {m.nama}{m.status ? "" : " (tidak aktif)"}
+                                    </option>
+                                ))}
+                            </select>
+                            {errors.mahasiswaId && <p className="text-red-500 text-sm mt-1">{errors.mahasiswaId}</p>}
+                            <p className="text-xs text-gray-500 mt-1">
+                                Menentukan KRS milik siapa yang tampil saat akun ini login.
+                            </p>
+                        </div>
+                    )}
 
                     <div>
                         <Label>Permission</Label>
@@ -154,7 +195,7 @@ const UsersModal = ({ isModalOpen, onClose, onSubmit, selectedUser }) => {
                                 </div>
                             ))}
                         </div>
-                        {error.permission && <p className="text-red-500 text-sm mt-1">{error.permission}</p>}
+                        {errors.permission && <p className="text-red-500 text-sm mt-1">{errors.permission}</p>}
                     </div>
 
                     <div className="flex justify-end space-x-2">

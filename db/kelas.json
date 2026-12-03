@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "kodeKelas": "A11.4027",
+        "matakuliahId": 1,
+        "dosenId": 2,
+        "tahunAjaran": "2026/2027",
+        "periode": "Ganjil",
+        "hari": "Senin",
+        "jamMulai": "08:00",
+        "jamSelesai": "10:30",
+        "ruangan": "R.301",
+        "kapasitas": 40
+    },
+    {
+        "id": 2,
+        "kodeKelas": "A11.4028",
+        "matakuliahId": 1,
+        "dosenId": 1,
+        "tahunAjaran": "2026/2027",
+        "periode": "Ganjil",
+        "hari": "Selasa",
+        "jamMulai": "10:30",
+        "jamSelesai": "13:00",
+        "ruangan": "R.302",
+        "kapasitas": 35
+    },
+    {
+        "id": 3,
+        "kodeKelas": "A11.4101",
+        "matakuliahId": 2,
+        "dosenId": 2,
+        "tahunAjaran": "2026/2027",
+        "periode": "Ganjil",
+        "hari": "Rabu",
+        "jamMulai": "08:00",
+        "jamSelesai": "10:30",
+        "ruangan": "R.303",
+        "kapasitas": 40
+    }
+]

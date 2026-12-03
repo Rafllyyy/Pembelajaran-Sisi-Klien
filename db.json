@@ -22,6 +22,90 @@
       "status": false
     }
   ],
+  "kelas": [
+    {
+      "id": 1,
+      "kodeKelas": "A11.4027",
+      "matakuliahId": 1,
+      "dosenId": 2,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Senin",
+      "jamMulai": "08:00",
+      "jamSelesai": "10:30",
+      "ruangan": "R.301",
+      "kapasitas": 2
+    },
+    {
+      "id": 2,
+      "kodeKelas": "A11.4028",
+      "matakuliahId": 1,
+      "dosenId": 1,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Selasa",
+      "jamMulai": "10:30",
+      "jamSelesai": "13:00",
+      "ruangan": "R.302",
+      "kapasitas": 35
+    },
+    {
+      "id": 3,
+      "kodeKelas": "A11.4101",
+      "matakuliahId": 2,
+      "dosenId": 2,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Rabu",
+      "jamMulai": "08:00",
+      "jamSelesai": "10:30",
+      "ruangan": "R.303",
+      "kapasitas": 40
+    },
+    {
+      "kodeKelas": "A11.4029",
+      "matakuliahId": 3,
+      "dosenId": 2,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Kamis",
+      "jamMulai": "08:30",
+      "jamSelesai": "09:03",
+      "ruangan": "R.301",
+      "kapasitas": 39,
+      "id": 4
+    },
+    {
+      "kodeKelas": "A11.4030",
+      "matakuliahId": 4,
+      "dosenId": 1,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Kamis",
+      "jamMulai": "08:03",
+      "jamSelesai": "09:30",
+      "ruangan": "R.304",
+      "kapasitas": 40,
+      "id": 5
+    }
+  ],
+  "krs": [
+    {
+      "id": 2,
+      "mahasiswaId": 2,
+      "kelasId": 1
+    },
+    {
+      "id": 3,
+      "mahasiswaId": 1,
+      "kelasId": 3
+    },
+    {
+      "mahasiswaId": 1,
+      "kelasId": 4,
+      "id": 4
+    }
+  ],
   "mahasiswa": [
     {
       "id": 1,
@@ -40,6 +124,12 @@
       "nim": "20211003",
       "nama": "Ahmad Fauzi",
       "status": false
+    },
+    {
+      "nim": "A11.2024.16066",
+      "nama": "Rafly Ramadhani",
+      "status": true,
+      "id": 4
     }
   ],
   "matakuliah": [
@@ -58,6 +148,22 @@
       "sks": 3,
       "semester": 5,
       "dosenId": 2
+    },
+    {
+      "kode": "TIF103",
+      "nama": "Testing",
+      "sks": 3,
+      "semester": 1,
+      "dosenId": 2,
+      "id": 3
+    },
+    {
+      "kode": "TI103",
+      "nama": "Ngetest lagi",
+      "sks": 3,
+      "semester": 1,
+      "dosenId": 1,
+      "id": 4
     }
   ],
   "user": [
@@ -84,9 +190,18 @@
         "matakuliah.create",
         "matakuliah.update",
         "matakuliah.delete",
+        "kelas.page",
+        "kelas.read",
+        "kelas.create",
+        "kelas.update",
+        "kelas.delete",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete",
         "users.page",
-        "users.create",
         "users.read",
+        "users.create",
         "users.update",
         "users.delete"
       ]
@@ -97,10 +212,13 @@
       "email": "mahasiswa@mail.com",
       "password": "mahasiswa123",
       "role": "mahasiswa",
+      "mahasiswaId": 1,
       "permission": [
         "dashboard.page",
-        "matakuliah.page",
-        "matakuliah.read"
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
       ]
     },
     {
@@ -114,8 +232,39 @@
         "mahasiswa.page",
         "mahasiswa.read",
         "matakuliah.page",
-        "matakuliah.read"
+        "matakuliah.read",
+        "kelas.page",
+        "kelas.read"
       ]
+    },
+    {
+      "id": 4,
+      "name": "Akun Lama",
+      "email": "lama@mail.com",
+      "password": "lama123",
+      "role": "mahasiswa",
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "name": "RAFLY RAMADHANI",
+      "email": "111202416066@mhs.dinus.ac.id",
+      "password": "123456",
+      "role": "mahasiswa",
+      "mahasiswaId": 4,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ],
+      "id": 5
     }
   ]
 }

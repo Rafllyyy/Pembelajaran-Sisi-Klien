@@ -7,6 +7,8 @@ const menus = [
   { to: "/admin/dosen", label: "Dosen", icon: "🧑‍🏫", permission: "dosen.page" },
   { to: "/admin/matakuliah", label: "Matakuliah", icon: "📚", permission: "matakuliah.page" },
   { to: "/admin/users", label: "Users", icon: "👥", permission: "users.page" },
+  { to: "/admin/kelas", label: "Kelas", icon: "🏫", permission: "kelas.page" },
+  { to: "/admin/krs", label: "KRS", icon: "📝", permission: "krs.page" },
 ];
 
 const Sidebar = () => {

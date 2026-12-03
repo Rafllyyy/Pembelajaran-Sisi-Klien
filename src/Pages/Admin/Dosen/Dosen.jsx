@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
-import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { useState } from "react";
+import { toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
-import { getAllDosen, storeDosen, updateDosen, deleteDosen } from "@/Utils/Apis/DosenApi";
-import { getAllMatakuliah } from "@/Utils/Apis/MatakuliahApi";
 import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
+import { useDosen, useStoreDosen, useUpdateDosen, useDeleteDosen } from "@/Utils/Hooks/useDosen";
+import { useMatakuliah } from "@/Utils/Hooks/useMatakuliah";
+import { useKelas } from "@/Utils/Hooks/useKelas";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
@@ -15,26 +16,16 @@ const Dosen = () => {
     const { user } = useAuthStateContext();
     const can = (action) => user.permission.includes(`dosen.${action}`);
 
-    const [dosen, setDosen] = useState([]);
+    const { data: dosen = [], isLoading, isError, refetch } = useDosen();
+    const { data: matakuliah = [], isLoading: loadingMk } = useMatakuliah();
+    const { data: kelas = [], isLoading: loadingKelas } = useKelas();
+
+    const { mutateAsync: store } = useStoreDosen();
+    const { mutate: update } = useUpdateDosen();
+    const { mutate: remove } = useDeleteDosen();
+
     const [selectedDosen, setSelectedDosen] = useState(null);
     const [isModalOpen, setModalOpen] = useState(false);
-    const [loading, setLoading] = useState(true);
-
-    const fetchDosen = async () => {
-        try {
-            const res = await getAllDosen();
-            setDosen(res.data);
-        } catch (error) {
-            toastError("Gagal mengambil data dosen");
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        if (can("read")) fetchDosen();
-        else setLoading(false);
-    }, []);
 
     const openAddModal = () => {
         setSelectedDosen(null);
@@ -57,51 +48,29 @@ const Dosen = () => {
         }
 
         if (selectedDosen) {
-            confirmUpdate(async () => {
-                try {
-                    await updateDosen(selectedDosen.id, formData);
-                    toastSuccess("Data dosen berhasil diperbarui");
-                    fetchDosen();
-                } catch (error) {
-                    toastError("Gagal memperbarui data dosen");
-                }
-            });
+            confirmUpdate(() => update({ id: selectedDosen.id, data: formData }));
             return true;
-        }
-
-        try {
-            await storeDosen(formData);
-            toastSuccess("Data dosen berhasil ditambahkan");
-            fetchDosen();
+        } try {
+            await store(formData);
             return true;
         } catch (error) {
-            toastError("Gagal menambahkan data dosen");
             return false;
         }
     };
 
-    const handleDelete = async (id) => {
-        // dosen yang masih jadi pengampu tidak boleh dihapus
-        try {
-            const res = await getAllMatakuliah();
-            if (res.data.some((mk) => mk.dosenId === id)) {
-                toastError("Dosen masih menjadi pengampu mata kuliah, tidak bisa dihapus");
-                return;
-            }
-        } catch (error) {
-            toastError("Gagal memeriksa data mata kuliah");
+    const handleDelete = (id) => {
+        if (loadingMk || loadingKelas) {
+            toastError("Data belum siap, coba lagi sebentar");
+            return;
+        }
+        const dipakaiMk = matakuliah.some((mk) => mk.dosenId === id);
+        const dipakaiKelas = kelas.some((k) => k.dosenId === id);
+        if (dipakaiMk || dipakaiKelas) {
+            toastError("Dosen masih terdaftar di mata kuliah atau kelas, tidak bisa dihapus");
             return;
         }
 
-        confirmDelete(async () => {
-            try {
-                await deleteDosen(id);
-                toastSuccess("Data dosen berhasil dihapus");
-                fetchDosen();
-            } catch (error) {
-                toastError("Gagal menghapus data dosen");
-            }
-        });
+        confirmDelete(() => remove(id));
     };
 
     return (
@@ -116,8 +85,13 @@ const Dosen = () => {
 
                 {!can("read") ? (
                     <p className="text-center text-gray-500">Kamu tidak punya izin untuk melihat data ini.</p>
-                ) : loading ? (
+                ) : isLoading ? (
                     <p className="text-center">Memuat data...</p>
+                ) : isError ? (
+                    <div className="text-center space-y-2">
+                        <p className="text-red-500">Gagal mengambil data dosen.</p>
+                        <Button onClick={() => refetch()}>Coba Lagi</Button>
+                    </div>
                 ) : (
                     <DosenTable
                         dosen={dosen}

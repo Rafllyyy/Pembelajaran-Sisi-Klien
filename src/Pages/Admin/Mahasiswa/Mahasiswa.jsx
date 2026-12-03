@@ -1,9 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
-import { getAllMahasiswa, storeMahasiswa, updateMahasiswa, deleteMahasiswa, } from "@/Utils/Apis/MahasiswaApi";
 import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
+import {
+    useMahasiswa, useStoreMahasiswa, useUpdateMahasiswa, useDeleteMahasiswa,
+} from "@/Utils/Hooks/useMahasiswa";
+import { useKrs } from "@/Utils/Hooks/useKrs";
+
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
@@ -16,34 +20,23 @@ const Mahasiswa = () => {
     const { user } = useAuthStateContext();
     const can = (action) => user.permission.includes(`mahasiswa.${action}`);
 
-    const [mahasiswa, setMahasiswa] = useState([]);
+    const { data: mahasiswa = [], isLoading, isError, refetch } = useMahasiswa();
+    const { data: krs = [], isLoading: loadingKrs } = useKrs();
+
+    const { mutateAsync: store } = useStoreMahasiswa();
+    const { mutate: update } = useUpdateMahasiswa();
+    const { mutate: remove } = useDeleteMahasiswa();
+
     const [selectedMahasiswa, setSelectedMahasiswa] = useState(null);
     const [isModalOpen, setModalOpen] = useState(false);
-    const [loading, setLoading] = useState(true);
-
-    const fetchMahasiswa = async () => {
-        try {
-            const res = await getAllMahasiswa();
-            setMahasiswa(res.data);
-        } catch (error) {
-            toastError("Gagal mengambil data mahasiswa");
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        if (can("read")) fetchMahasiswa();
-        else setLoading(false);
-    }, []);
 
     const openAddModal = () => {
         setSelectedMahasiswa(null);
         setModalOpen(true);
     };
 
-    const openEditModal = (mhs) => {
-        setSelectedMahasiswa(mhs);
+    const openEditModal = (m) => {
+        setSelectedMahasiswa(m);
         setModalOpen(true);
     };
 
@@ -53,43 +46,38 @@ const Mahasiswa = () => {
             toastError("NIM dan Nama wajib diisi");
             return false;
         }
-        if (selectedMahasiswa) {
-            confirmUpdate(async () => {
-                try {
-                    await updateMahasiswa(selectedMahasiswa.nim, formData);
-                    toastSuccess("Data berhasil diperbarui");
-                    fetchMahasiswa();
-                } catch (error) {
-                    toastError("Gagal memperbarui data mahasiswa");
-                }
-            });
-            return true;
-        }
-        if (mahasiswa.some((m) => m.nim === formData.nim)) {
+        const isDuplicate = mahasiswa.some(
+            (m) => m.nim === formData.nim && m.id !== selectedMahasiswa?.id
+        );
+        if (isDuplicate) {
             toastError("NIM sudah terdaftar!");
             return false;
         }
+        if (selectedMahasiswa) {
+            confirmUpdate(() =>
+                update({ id: selectedMahasiswa.id, data: { ...selectedMahasiswa, ...formData } })
+            );
+            return true;
+        }
         try {
-            await storeMahasiswa(formData);
-            toastSuccess("Data berhasil ditambahkan");
-            fetchMahasiswa();
+            await store(formData);
             return true;
         } catch (error) {
-            toastError("Gagal menambahkan data mahasiswa");
             return false;
         }
     };
 
     const handleDelete = (id) => {
-        confirmDelete(async () => {
-            try {
-                await deleteMahasiswa(id);
-                toastSuccess("Data berhasil dihapus");
-                fetchMahasiswa();
-            } catch (error) {
-                toastError("Gagal menghapus data mahasiswa");
-            }
-        });
+        if (loadingKrs) {
+            toastError("Data belum siap, coba lagi sebentar");
+            return;
+        }
+        if (krs.some((k) => k.mahasiswaId === id)) {
+            toastError("Mahasiswa sudah memiliki KRS, tidak bisa dihapus");
+            return;
+        }
+
+        confirmDelete(() => remove(id));
     };
 
     return (
@@ -103,8 +91,13 @@ const Mahasiswa = () => {
                 </div>
                 {!can("read") ? (
                     <p className="text-center text-gray-500">Kamu tidak punya izin untuk melihat data ini.</p>
-                ) : loading ? (
+                ) : isLoading ? (
                     <p className="text-center">Memuat data...</p>
+                ) : isError ? (
+                    <div className="text-center space-y-2">
+                        <p className="text-red-500">Gagal mengambil data mahasiswa.</p>
+                        <Button onClick={() => refetch()}>Coba Lagi</Button>
+                    </div>
                 ) : (
                     <MahasiswaTable
                         mahasiswa={mahasiswa}

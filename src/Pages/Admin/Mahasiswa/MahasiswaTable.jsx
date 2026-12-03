@@ -1,12 +1,6 @@
 import Button from "@/Pages/Admin/Components/Button";
 
 const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail, canUpdate, canDelete }) => {
-    const showAction = canUpdate || canDelete;
-
-    const handleDelete = (id) => {
-        onDelete(id);
-    };
-
     return (
         <table className="w-full text-sm text-gray-700">
             <thead className="bg-blue-600 text-white">
@@ -14,12 +8,17 @@ const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail, can
                     <th className="py-2 px-4 text-left">NIM</th>
                     <th className="py-2 px-4 text-left">Nama</th>
                     <th className="py-2 px-4 text-center">Status</th>
-                    {showAction && (
-                        <th className="py-2 px-4 text-center">Aksi</th>
-                    )}
+                    <th className="py-2 px-4 text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody>
+                {mahasiswa.length === 0 && (
+                    <tr>
+                        <td colSpan={4} className="py-4 text-center text-gray-500">
+                            Data mahasiswa tidak ditemukan
+                        </td>
+                    </tr>
+                )}
                 {mahasiswa.map((mhs, index) => (
                     <tr
                         key={mhs.id}
@@ -30,33 +29,21 @@ const MahasiswaTable = ({ mahasiswa = [], openEditModal, onDelete, onDetail, can
                         <td className="py-2 px-4 text-center">
                             {mhs.status ? "Aktif" : "Tidak Aktif"}
                         </td>
-                        {showAction && (
-                            <td className="py-2 px-4 text-center space-x-2">
-                                <Button
-                                    onClick={() => onDetail(mhs.nim)}
-                                >
-                                    Detail
+                        <td className="py-2 px-4 text-center space-x-2">
+                            <Button size="sm" onClick={() => onDetail(mhs.nim)}>
+                                Detail
+                            </Button>
+                            {canUpdate && (
+                                <Button size="sm" variant="warning" onClick={() => openEditModal(mhs)}>
+                                    Edit
                                 </Button>
-                                {canUpdate && (
-                                    <Button
-                                        size="sm"
-                                        variant="warning"
-                                        onClick={() => openEditModal(mhs)}
-                                    >
-                                        Edit
-                                    </Button>
-                                )}
-                                {canDelete && (
-                                    <Button
-                                        size="sm"
-                                        variant="danger"
-                                        onClick={() => handleDelete(mhs.id)}
-                                    >
-                                        Hapus
-                                    </Button>
-                                )}
-                            </td>
-                        )}
+                            )}
+                            {canDelete && (
+                                <Button size="sm" variant="danger" onClick={() => onDelete(mhs.id)}>
+                                    Hapus
+                                </Button>
+                            )}
+                        </td>
                     </tr>
                 ))}
             </tbody>

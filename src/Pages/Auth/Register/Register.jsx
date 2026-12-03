@@ -17,6 +17,7 @@ const Register = () => {
 
     const [form, setForm] = useState({
         name: "",
+        nim: "",
         email: "",
         password: "",
         confirmPassword: "",
@@ -32,7 +33,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const { name, email, password, confirmPassword } = form;
+        const { name, nim, email, password, confirmPassword } = form;
 
         if (password !== confirmPassword) {
             toastError("Konfirmasi password tidak cocok!");
@@ -46,8 +47,9 @@ const Register = () => {
 
         try {
             await register({
-                name,
-                email,
+                name: name.trim(),
+                nim: nim.trim(),
+                email: email.trim(),
                 password,
             });
 
@@ -74,6 +76,21 @@ const Register = () => {
                         placeholder="Masukkan nama lengkap"
                         required
                     />
+                </div>
+
+                <div>
+                    <Label htmlFor="nim">NIM</Label>
+                    <Input
+                        type="text"
+                        name="nim"
+                        value={form.nim}
+                        onChange={handleChange}
+                        placeholder="Masukkan NIM"
+                        required
+                    />
+                    <p className="text-xs text-gray-500 mt-1">
+                        NIM harus sudah terdaftar di data mahasiswa.
+                    </p>
                 </div>
 
                 <div>

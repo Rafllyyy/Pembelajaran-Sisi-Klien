@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "mahasiswaId": 1,
+    "kelasId": 1
+  },
+  {
+    "id": 2,
+    "mahasiswaId": 2,
+    "kelasId": 1
+  },
+  {
+    "id": 3,
+    "mahasiswaId": 1,
+    "kelasId": 3
+  }
+]

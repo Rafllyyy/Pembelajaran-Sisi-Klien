@@ -52,11 +52,11 @@ const MahasiswaModal = ({ isModalOpen, onClose, onSubmit, selectedMahasiswa }) =
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!validate()) return;
 
-        const success = onSubmit({ nim: form.nim.trim(), nama: form.nama.trim(), status: form.status });
+        const success = await onSubmit({ nim: form.nim.trim(), nama: form.nama.trim(), status: form.status });
         if (success !== false) onClose();
     };
 

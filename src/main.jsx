@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client'
 import { Navigate, createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/Utils/Contexts/AuthContext";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import './App.css'
 
@@ -19,6 +21,12 @@ import PageNotFound from "@/Pages/Error/PageNotFound";
 import Users from "@/Pages/Admin/Users/Users";
 import Dosen from "@/Pages/Admin/Dosen/Dosen";
 import Matakuliah from "@/Pages/Admin/Matakuliah/Matakuliah";
+import Kelas from "@/Pages/Admin/Kelas/Kelas";
+import KRS from "@/Pages/Admin/KRS/KRS";
+
+const queryClient = new QueryClient({
+    defaultOptions: { queries: { staleTime: 30 * 1000, retry: 1 } },
+});
 
 const router = createBrowserRouter([
   {
@@ -68,6 +76,14 @@ const router = createBrowserRouter([
         children: [{ path: "matakuliah", element: <Matakuliah /> }],
       },
       {
+        element: <ProtectedRoute permission="kelas.page" />,
+        children: [{ path: "kelas", element: <Kelas /> }],
+      },
+      {
+        element: <ProtectedRoute permission="krs.page" />,
+        children: [{ path: "krs", element: <KRS /> }],
+      },
+      {
         path: "mahasiswa",
         children: [
           {
@@ -90,9 +106,12 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <AuthProvider>
+    <QueryClientProvider client={queryClient}>
       <Toaster position="top-right" />
-      <RouterProvider router={router} />
-    </AuthProvider>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
   </React.StrictMode>
 );

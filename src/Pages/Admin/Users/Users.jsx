@@ -3,6 +3,7 @@ import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmUpdate, confirmDelete } from "@/Utils/Helpers/SwalHelpers";
 import { getAllUser, postUser, patchUser, deleteUser } from "@/Utils/Apis/UserApi";
 import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
+import { useMahasiswa } from "@/Utils/Hooks/useMahasiswa";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
@@ -12,6 +13,7 @@ import UsersModal from "@/Pages/Admin/Users/UsersModal";
 
 const Users = () => {
     const { user: currentUser, setUser } = useAuthStateContext();
+    const { data: mahasiswa = [] } = useMahasiswa();
     const can = (action) => currentUser.permission.includes(`users.${action}`);
 
     const [users, setUsers] = useState([]);
@@ -46,6 +48,13 @@ const Users = () => {
 
     // return false = gagal, supaya modal tidak menutup
     const handleSubmit = async (formData) => {
+        if (
+            formData.mahasiswaId &&
+            users.some((u) => u.mahasiswaId === formData.mahasiswaId && u.id !== selectedUser?.id)
+        ) {
+            toastError("Data mahasiswa itu sudah terhubung dengan akun lain");
+            return false;
+        }
         if (!selectedUser) {
             const isDuplicate = users.some(
                 (u) => u.email.toLowerCase() === formData.email.toLowerCase()
@@ -77,10 +86,10 @@ const Users = () => {
 
         confirmUpdate(async () => {
             try {
-                const res = await patchUser(selectedUser.id, { role, permission });
+                await patchUser(selectedUser.id, formData);
                 toastSuccess("Role dan permission berhasil diperbarui");
 
-                if (isSelf) setUser({ ...currentUser, role: res.data.role, permission: res.data.permission });
+                if (isSelf) setUser({ ...currentUser, ...formData });
 
                 fetchUsers();
             } catch (error) {
@@ -122,6 +131,7 @@ const Users = () => {
                 ) : (
                     <UsersTable
                         users={users}
+                        mahasiswa={mahasiswa}
                         currentUserId={currentUser.id}
                         openEditModal={openEditModal}
                         onDelete={handleDelete}
@@ -136,6 +146,8 @@ const Users = () => {
                 onClose={() => setModalOpen(false)}
                 onSubmit={handleSubmit}
                 selectedUser={selectedUser}
+                mahasiswa={mahasiswa}
+                users={users}
             />
         </>
     );

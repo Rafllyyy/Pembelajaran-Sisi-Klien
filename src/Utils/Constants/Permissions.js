@@ -5,6 +5,8 @@ export const PERMISSION_GROUPS = [
     { key: "mahasiswa", label: "Mahasiswa", actions: ["page", "read", "create", "update", "delete"] },
     { key: "dosen", label: "Dosen", actions: ["page", "read", "create", "update", "delete"] },
     { key: "matakuliah", label: "Mata Kuliah", actions: ["page", "read", "create", "update", "delete"] },
+    { key: "kelas", label: "Kelas", actions: ["page", "read", "create", "update", "delete"] },
+    { key: "krs", label: "KRS", actions: ["page", "read", "create", "delete"] },
     { key: "users", label: "Users", actions: ["page", "read", "create", "update", "delete"] },
 ];
 
@@ -25,6 +27,10 @@ export const ROLE_PRESETS = {
         "dashboard.page",
         "mahasiswa.page", "mahasiswa.read",
         "matakuliah.page", "matakuliah.read",
+        "kelas.page", "kelas.read",
     ],
-    mahasiswa: ["dashboard.page"],
+    mahasiswa: [
+        "dashboard.page",
+        "krs.page", "krs.read", "krs.create", "krs.delete",
+    ],
 };
