@@ -82,5 +82,155 @@
       "krs.create",
       "krs.delete"
     ]
+  },
+  {
+    "id": 5,
+    "name": "Siti Aminah",
+    "email": "m20211002@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 2,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Rizky Pratama",
+    "email": "m20211004@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 4,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Dewi Lestari",
+    "email": "m20211005@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 5,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Andi Wijaya",
+    "email": "m20211006@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 6,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Putri Maharani",
+    "email": "m20211007@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 7,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Fajar Nugroho",
+    "email": "m20211008@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 8,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Nur Aisyah",
+    "email": "m20211009@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 9,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Bagas Saputra",
+    "email": "m20211010@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 10,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Citra Ayu Anjani",
+    "email": "m20211011@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 11,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Eka Wulandari",
+    "email": "m20211013@mail.com",
+    "password": "mahasiswa123",
+    "role": "mahasiswa",
+    "mahasiswaId": 13,
+    "permission": [
+      "dashboard.page",
+      "krs.page",
+      "krs.read",
+      "krs.create",
+      "krs.delete"
+    ]
   }
 ]

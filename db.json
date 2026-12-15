@@ -20,6 +20,90 @@
       "nama": "Heribertus Himawan",
       "email": "himawan@dosen.id",
       "status": false
+    },
+    {
+      "id": 4,
+      "nidn": "0611050001",
+      "nama": "Dr. Agus Setiawan, M.Kom",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 5,
+      "nidn": "0611050002",
+      "nama": "Prof. Budi Hartono, Ph.D",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 6,
+      "nidn": "0611050003",
+      "nama": "Siti Rahmawati, M.T.",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 7,
+      "nidn": "0611050004",
+      "nama": "Ir. Chandra Wijaya, M.Sc",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 8,
+      "nidn": "0611050005",
+      "nama": "Dian Purnamasari, M.Cs",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 9,
+      "nidn": "0611050006",
+      "nama": "Eko Prasetyo, M.Kom",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 10,
+      "nidn": "0611050007",
+      "nama": "Fitri Handayani, M.Kom",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 11,
+      "nidn": "0611050008",
+      "nama": "Gunawan Santoso, Ph.D",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 12,
+      "nidn": "0611050009",
+      "nama": "Hesti Wulandari, M.T.",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 13,
+      "nidn": "0611050010",
+      "nama": "Indra Kusuma, M.Kom",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 14,
+      "nidn": "0611050011",
+      "nama": "Joko Susilo, M.Cs",
+      "email": "budi@dosen.id",
+      "status": true
+    },
+    {
+      "id": 15,
+      "nidn": "0611050012",
+      "nama": "Lina Marlina, M.Kom",
+      "email": "budi@dosen.id",
+      "status": true
     }
   ],
   "kelas": [
@@ -34,7 +118,7 @@
       "jamMulai": "08:00",
       "jamSelesai": "10:30",
       "ruangan": "R.301",
-      "kapasitas": 2
+      "kapasitas": 40
     },
     {
       "id": 2,
@@ -63,33 +147,168 @@
       "kapasitas": 40
     },
     {
-      "kodeKelas": "A11.4029",
+      "id": 4,
+      "kodeKelas": "A11.4201",
       "matakuliahId": 3,
-      "dosenId": 2,
-      "tahunAjaran": "2026/2027",
-      "periode": "Ganjil",
-      "hari": "Kamis",
-      "jamMulai": "08:30",
-      "jamSelesai": "09:03",
-      "ruangan": "R.301",
-      "kapasitas": 39,
-      "id": 4
-    },
-    {
-      "kodeKelas": "A11.4030",
-      "matakuliahId": 4,
       "dosenId": 1,
       "tahunAjaran": "2026/2027",
       "periode": "Ganjil",
-      "hari": "Kamis",
-      "jamMulai": "08:03",
-      "jamSelesai": "09:30",
+      "hari": "Senin",
+      "jamMulai": "10:30",
+      "jamSelesai": "13:00",
+      "ruangan": "R.301",
+      "kapasitas": 5
+    },
+    {
+      "id": 5,
+      "kodeKelas": "A11.4202",
+      "matakuliahId": 4,
+      "dosenId": 4,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Senin",
+      "jamMulai": "13:00",
+      "jamSelesai": "15:30",
+      "ruangan": "R.302",
+      "kapasitas": 10
+    },
+    {
+      "id": 6,
+      "kodeKelas": "A11.4203",
+      "matakuliahId": 5,
+      "dosenId": 7,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Selasa",
+      "jamMulai": "08:00",
+      "jamSelesai": "10:30",
+      "ruangan": "R.303",
+      "kapasitas": 12
+    },
+    {
+      "id": 7,
+      "kodeKelas": "A11.4204",
+      "matakuliahId": 6,
+      "dosenId": 10,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Selasa",
+      "jamMulai": "13:00",
+      "jamSelesai": "15:30",
       "ruangan": "R.304",
-      "kapasitas": 40,
-      "id": 5
+      "kapasitas": 15
+    },
+    {
+      "id": 8,
+      "kodeKelas": "A11.4205",
+      "matakuliahId": 7,
+      "dosenId": 13,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Rabu",
+      "jamMulai": "10:30",
+      "jamSelesai": "13:00",
+      "ruangan": "R.305",
+      "kapasitas": 20
+    },
+    {
+      "id": 9,
+      "kodeKelas": "A11.4206",
+      "matakuliahId": 8,
+      "dosenId": 1,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Rabu",
+      "jamMulai": "13:00",
+      "jamSelesai": "15:30",
+      "ruangan": "R.306",
+      "kapasitas": 8
+    },
+    {
+      "id": 10,
+      "kodeKelas": "A11.4207",
+      "matakuliahId": 9,
+      "dosenId": 4,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Kamis",
+      "jamMulai": "08:00",
+      "jamSelesai": "10:30",
+      "ruangan": "R.301",
+      "kapasitas": 10
+    },
+    {
+      "id": 11,
+      "kodeKelas": "A11.4208",
+      "matakuliahId": 10,
+      "dosenId": 7,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Kamis",
+      "jamMulai": "10:30",
+      "jamSelesai": "13:00",
+      "ruangan": "R.302",
+      "kapasitas": 12
+    },
+    {
+      "id": 12,
+      "kodeKelas": "A11.4209",
+      "matakuliahId": 11,
+      "dosenId": 10,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Kamis",
+      "jamMulai": "13:00",
+      "jamSelesai": "15:30",
+      "ruangan": "R.303",
+      "kapasitas": 15
+    },
+    {
+      "id": 13,
+      "kodeKelas": "A11.4210",
+      "matakuliahId": 12,
+      "dosenId": 13,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Jumat",
+      "jamMulai": "08:00",
+      "jamSelesai": "10:30",
+      "ruangan": "R.304",
+      "kapasitas": 20
+    },
+    {
+      "id": 14,
+      "kodeKelas": "A11.4211",
+      "matakuliahId": 13,
+      "dosenId": 1,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Jumat",
+      "jamMulai": "10:30",
+      "jamSelesai": "13:00",
+      "ruangan": "R.305",
+      "kapasitas": 8
+    },
+    {
+      "id": 15,
+      "kodeKelas": "A11.4212",
+      "matakuliahId": 14,
+      "dosenId": 4,
+      "tahunAjaran": "2026/2027",
+      "periode": "Ganjil",
+      "hari": "Jumat",
+      "jamMulai": "13:00",
+      "jamSelesai": "15:30",
+      "ruangan": "R.306",
+      "kapasitas": 10
     }
   ],
   "krs": [
+    {
+      "id": 1,
+      "mahasiswaId": 1,
+      "kelasId": 1
+    },
     {
       "id": 2,
       "mahasiswaId": 2,
@@ -101,9 +320,289 @@
       "kelasId": 3
     },
     {
+      "id": 4,
       "mahasiswaId": 1,
-      "kelasId": 4,
-      "id": 4
+      "kelasId": 4
+    },
+    {
+      "id": 5,
+      "mahasiswaId": 2,
+      "kelasId": 4
+    },
+    {
+      "id": 6,
+      "mahasiswaId": 4,
+      "kelasId": 4
+    },
+    {
+      "id": 7,
+      "mahasiswaId": 5,
+      "kelasId": 4
+    },
+    {
+      "id": 8,
+      "mahasiswaId": 6,
+      "kelasId": 4
+    },
+    {
+      "id": 9,
+      "mahasiswaId": 1,
+      "kelasId": 10
+    },
+    {
+      "id": 10,
+      "mahasiswaId": 1,
+      "kelasId": 11
+    },
+    {
+      "id": 11,
+      "mahasiswaId": 2,
+      "kelasId": 12
+    },
+    {
+      "id": 12,
+      "mahasiswaId": 4,
+      "kelasId": 6
+    },
+    {
+      "id": 13,
+      "mahasiswaId": 4,
+      "kelasId": 1
+    },
+    {
+      "id": 14,
+      "mahasiswaId": 5,
+      "kelasId": 3
+    },
+    {
+      "id": 15,
+      "mahasiswaId": 6,
+      "kelasId": 12
+    },
+    {
+      "id": 16,
+      "mahasiswaId": 7,
+      "kelasId": 14
+    },
+    {
+      "id": 17,
+      "mahasiswaId": 7,
+      "kelasId": 6
+    },
+    {
+      "id": 18,
+      "mahasiswaId": 7,
+      "kelasId": 1
+    },
+    {
+      "id": 19,
+      "mahasiswaId": 8,
+      "kelasId": 9
+    },
+    {
+      "id": 20,
+      "mahasiswaId": 8,
+      "kelasId": 2
+    },
+    {
+      "id": 21,
+      "mahasiswaId": 9,
+      "kelasId": 3
+    },
+    {
+      "id": 22,
+      "mahasiswaId": 10,
+      "kelasId": 8
+    },
+    {
+      "id": 23,
+      "mahasiswaId": 10,
+      "kelasId": 12
+    },
+    {
+      "id": 24,
+      "mahasiswaId": 11,
+      "kelasId": 2
+    },
+    {
+      "id": 25,
+      "mahasiswaId": 11,
+      "kelasId": 9
+    },
+    {
+      "id": 26,
+      "mahasiswaId": 13,
+      "kelasId": 6
+    },
+    {
+      "id": 27,
+      "mahasiswaId": 14,
+      "kelasId": 2
+    },
+    {
+      "id": 28,
+      "mahasiswaId": 14,
+      "kelasId": 15
+    },
+    {
+      "id": 29,
+      "mahasiswaId": 15,
+      "kelasId": 6
+    },
+    {
+      "id": 30,
+      "mahasiswaId": 15,
+      "kelasId": 2
+    },
+    {
+      "id": 31,
+      "mahasiswaId": 15,
+      "kelasId": 10
+    },
+    {
+      "id": 32,
+      "mahasiswaId": 16,
+      "kelasId": 7
+    },
+    {
+      "id": 33,
+      "mahasiswaId": 16,
+      "kelasId": 9
+    },
+    {
+      "id": 34,
+      "mahasiswaId": 17,
+      "kelasId": 2
+    },
+    {
+      "id": 35,
+      "mahasiswaId": 18,
+      "kelasId": 12
+    },
+    {
+      "id": 36,
+      "mahasiswaId": 18,
+      "kelasId": 8
+    },
+    {
+      "id": 37,
+      "mahasiswaId": 18,
+      "kelasId": 9
+    },
+    {
+      "id": 38,
+      "mahasiswaId": 19,
+      "kelasId": 5
+    },
+    {
+      "id": 39,
+      "mahasiswaId": 19,
+      "kelasId": 1
+    },
+    {
+      "id": 40,
+      "mahasiswaId": 20,
+      "kelasId": 10
+    },
+    {
+      "id": 41,
+      "mahasiswaId": 20,
+      "kelasId": 9
+    },
+    {
+      "id": 42,
+      "mahasiswaId": 20,
+      "kelasId": 3
+    },
+    {
+      "id": 43,
+      "mahasiswaId": 22,
+      "kelasId": 8
+    },
+    {
+      "id": 44,
+      "mahasiswaId": 22,
+      "kelasId": 12
+    },
+    {
+      "id": 45,
+      "mahasiswaId": 23,
+      "kelasId": 2
+    },
+    {
+      "id": 46,
+      "mahasiswaId": 24,
+      "kelasId": 14
+    },
+    {
+      "id": 47,
+      "mahasiswaId": 24,
+      "kelasId": 12
+    },
+    {
+      "id": 48,
+      "mahasiswaId": 24,
+      "kelasId": 8
+    },
+    {
+      "id": 49,
+      "mahasiswaId": 25,
+      "kelasId": 2
+    },
+    {
+      "id": 50,
+      "mahasiswaId": 25,
+      "kelasId": 6
+    },
+    {
+      "id": 51,
+      "mahasiswaId": 25,
+      "kelasId": 5
+    },
+    {
+      "id": 52,
+      "mahasiswaId": 26,
+      "kelasId": 3
+    },
+    {
+      "id": 53,
+      "mahasiswaId": 27,
+      "kelasId": 8
+    },
+    {
+      "id": 54,
+      "mahasiswaId": 27,
+      "kelasId": 5
+    },
+    {
+      "id": 55,
+      "mahasiswaId": 27,
+      "kelasId": 6
+    },
+    {
+      "id": 56,
+      "mahasiswaId": 28,
+      "kelasId": 9
+    },
+    {
+      "id": 57,
+      "mahasiswaId": 28,
+      "kelasId": 11
+    },
+    {
+      "id": 58,
+      "mahasiswaId": 28,
+      "kelasId": 8
+    },
+    {
+      "id": 59,
+      "mahasiswaId": 29,
+      "kelasId": 3
+    },
+    {
+      "id": 60,
+      "mahasiswaId": 29,
+      "kelasId": 5
     }
   ],
   "mahasiswa": [
@@ -126,10 +625,166 @@
       "status": false
     },
     {
-      "nim": "A11.2024.16066",
-      "nama": "Rafly Ramadhani",
-      "status": true,
-      "id": 4
+      "id": 4,
+      "nim": "20211004",
+      "nama": "Rizky Pratama",
+      "status": true
+    },
+    {
+      "id": 5,
+      "nim": "20211005",
+      "nama": "Dewi Lestari",
+      "status": true
+    },
+    {
+      "id": 6,
+      "nim": "20211006",
+      "nama": "Andi Wijaya",
+      "status": true
+    },
+    {
+      "id": 7,
+      "nim": "20211007",
+      "nama": "Putri Maharani",
+      "status": true
+    },
+    {
+      "id": 8,
+      "nim": "20211008",
+      "nama": "Fajar Nugroho",
+      "status": true
+    },
+    {
+      "id": 9,
+      "nim": "20211009",
+      "nama": "Nur Aisyah",
+      "status": true
+    },
+    {
+      "id": 10,
+      "nim": "20211010",
+      "nama": "Bagas Saputra",
+      "status": true
+    },
+    {
+      "id": 11,
+      "nim": "20211011",
+      "nama": "Citra Ayu Anjani",
+      "status": true
+    },
+    {
+      "id": 12,
+      "nim": "20211012",
+      "nama": "Dimas Prakoso",
+      "status": false
+    },
+    {
+      "id": 13,
+      "nim": "20211013",
+      "nama": "Eka Wulandari",
+      "status": true
+    },
+    {
+      "id": 14,
+      "nim": "20211014",
+      "nama": "Farhan Hidayat",
+      "status": true
+    },
+    {
+      "id": 15,
+      "nim": "20211015",
+      "nama": "Galuh Permata",
+      "status": true
+    },
+    {
+      "id": 16,
+      "nim": "20211016",
+      "nama": "Hendra Kurniawan",
+      "status": true
+    },
+    {
+      "id": 17,
+      "nim": "20211017",
+      "nama": "Intan Permatasari",
+      "status": true
+    },
+    {
+      "id": 18,
+      "nim": "20211018",
+      "nama": "Joko Santoso",
+      "status": true
+    },
+    {
+      "id": 19,
+      "nim": "20211019",
+      "nama": "Kartika Sari",
+      "status": true
+    },
+    {
+      "id": 20,
+      "nim": "20211020",
+      "nama": "Lutfi Ramadhan",
+      "status": true
+    },
+    {
+      "id": 21,
+      "nim": "20211021",
+      "nama": "Maya Anggraini",
+      "status": false
+    },
+    {
+      "id": 22,
+      "nim": "20211022",
+      "nama": "Naufal Akbar",
+      "status": true
+    },
+    {
+      "id": 23,
+      "nim": "20211023",
+      "nama": "Okta Maulana",
+      "status": true
+    },
+    {
+      "id": 24,
+      "nim": "20211024",
+      "nama": "Prasetyo Adi",
+      "status": true
+    },
+    {
+      "id": 25,
+      "nim": "20211025",
+      "nama": "Qori Amalia",
+      "status": true
+    },
+    {
+      "id": 26,
+      "nim": "20211026",
+      "nama": "Rina Marlina",
+      "status": true
+    },
+    {
+      "id": 27,
+      "nim": "20211027",
+      "nama": "Satria Wibowo",
+      "status": true
+    },
+    {
+      "id": 28,
+      "nim": "20211028",
+      "nama": "Tika Handayani",
+      "status": true
+    },
+    {
+      "id": 29,
+      "nim": "20211029",
+      "nama": "Umar Faruq",
+      "status": true
+    },
+    {
+      "id": 30,
+      "nim": "20211030",
+      "nama": "Vina Oktaviani",
+      "status": false
     }
   ],
   "matakuliah": [
@@ -150,20 +805,100 @@
       "dosenId": 2
     },
     {
-      "kode": "TIF103",
-      "nama": "Testing",
-      "sks": 3,
+      "id": 3,
+      "kode": "A11.5101",
+      "nama": "Algoritma dan Pemrograman",
+      "sks": 2,
       "semester": 1,
-      "dosenId": 2,
-      "id": 3
+      "dosenId": 1
     },
     {
-      "kode": "TI103",
-      "nama": "Ngetest lagi",
+      "id": 4,
+      "kode": "A11.5102",
+      "nama": "Struktur Data",
       "sks": 3,
+      "semester": 2,
+      "dosenId": 2
+    },
+    {
+      "id": 5,
+      "kode": "A11.5103",
+      "nama": "Basis Data",
+      "sks": 3,
+      "semester": 3,
+      "dosenId": 3
+    },
+    {
+      "id": 6,
+      "kode": "A11.5104",
+      "nama": "Jaringan Komputer",
+      "sks": 4,
+      "semester": 4,
+      "dosenId": 4
+    },
+    {
+      "id": 7,
+      "kode": "A11.5105",
+      "nama": "Pemrograman Web",
+      "sks": 2,
+      "semester": 5,
+      "dosenId": 5
+    },
+    {
+      "id": 8,
+      "kode": "A11.5106",
+      "nama": "Sistem Operasi",
+      "sks": 3,
+      "semester": 6,
+      "dosenId": 6
+    },
+    {
+      "id": 9,
+      "kode": "A11.5107",
+      "nama": "Rekayasa Perangkat Lunak",
+      "sks": 3,
+      "semester": 7,
+      "dosenId": 7
+    },
+    {
+      "id": 10,
+      "kode": "A11.5108",
+      "nama": "Kecerdasan Buatan",
+      "sks": 4,
+      "semester": 8,
+      "dosenId": 8
+    },
+    {
+      "id": 11,
+      "kode": "A11.5109",
+      "nama": "Interaksi Manusia dan Komputer",
+      "sks": 2,
       "semester": 1,
-      "dosenId": 1,
-      "id": 4
+      "dosenId": 9
+    },
+    {
+      "id": 12,
+      "kode": "A11.5110",
+      "nama": "Keamanan Informasi",
+      "sks": 3,
+      "semester": 2,
+      "dosenId": 10
+    },
+    {
+      "id": 13,
+      "kode": "A11.5111",
+      "nama": "Pemrograman Mobile",
+      "sks": 3,
+      "semester": 3,
+      "dosenId": 11
+    },
+    {
+      "id": 14,
+      "kode": "A11.5112",
+      "nama": "Data Mining",
+      "sks": 4,
+      "semester": 4,
+      "dosenId": 12
     }
   ],
   "user": [
@@ -252,9 +987,25 @@
       ]
     },
     {
-      "name": "RAFLY RAMADHANI",
-      "email": "111202416066@mhs.dinus.ac.id",
-      "password": "123456",
+      "id": 5,
+      "name": "Siti Aminah",
+      "email": "m20211002@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 2,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Rizky Pratama",
+      "email": "m20211004@mail.com",
+      "password": "mahasiswa123",
       "role": "mahasiswa",
       "mahasiswaId": 4,
       "permission": [
@@ -263,8 +1014,127 @@
         "krs.read",
         "krs.create",
         "krs.delete"
-      ],
-      "id": 5
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Dewi Lestari",
+      "email": "m20211005@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 5,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Andi Wijaya",
+      "email": "m20211006@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 6,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Putri Maharani",
+      "email": "m20211007@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 7,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Fajar Nugroho",
+      "email": "m20211008@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 8,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Nur Aisyah",
+      "email": "m20211009@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 9,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bagas Saputra",
+      "email": "m20211010@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 10,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Citra Ayu Anjani",
+      "email": "m20211011@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 11,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Eka Wulandari",
+      "email": "m20211013@mail.com",
+      "password": "mahasiswa123",
+      "role": "mahasiswa",
+      "mahasiswaId": 13,
+      "permission": [
+        "dashboard.page",
+        "krs.page",
+        "krs.read",
+        "krs.create",
+        "krs.delete"
+      ]
     }
   ]
 }

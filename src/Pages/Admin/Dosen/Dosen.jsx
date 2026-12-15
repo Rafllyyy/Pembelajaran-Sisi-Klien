@@ -2,21 +2,38 @@ import { useState } from "react";
 import { toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
 import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
-import { useDosen, useStoreDosen, useUpdateDosen, useDeleteDosen } from "@/Utils/Hooks/useDosen";
+import {
+    useDosen, useDosenPage, useStoreDosen, useUpdateDosen, useDeleteDosen,
+} from "@/Utils/Hooks/useDosen";
 import { useMatakuliah } from "@/Utils/Hooks/useMatakuliah";
 import { useKelas } from "@/Utils/Hooks/useKelas";
+import { usePagination } from "@/Utils/Hooks/usePagination";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
 import Button from "@/Pages/Admin/Components/Button";
+import TableToolbar from "@/Pages/Admin/Components/TableToolbar";
+import Pagination from "@/Pages/Admin/Components/Pagination";
 import DosenTable from "@/Pages/Admin/Dosen/DosenTable";
 import DosenModal from "@/Pages/Admin/Dosen/DosenModal";
+
+const SORT_OPTIONS = [
+    { value: "nama", label: "Nama" },
+    { value: "nidn", label: "NIDN" },
+];
 
 const Dosen = () => {
     const { user } = useAuthStateContext();
     const can = (action) => user.permission.includes(`dosen.${action}`);
 
-    const { data: dosen = [], isLoading, isError, refetch } = useDosen();
+    const pg = usePagination({ sortBy: "nama", limit: 5 });
+
+    const {
+        data: result = { data: [], total: 0 },
+        isLoading, isFetching, isError, refetch,
+    } = useDosenPage(pg.query);
+    
+    const { data: semuaDosen = [] } = useDosen();
     const { data: matakuliah = [], isLoading: loadingMk } = useMatakuliah();
     const { data: kelas = [], isLoading: loadingKelas } = useKelas();
 
@@ -39,7 +56,7 @@ const Dosen = () => {
 
     // return false = gagal, supaya modal tidak menutup
     const handleSubmit = async (formData) => {
-        const isDuplicate = dosen.some(
+        const isDuplicate = semuaDosen.some(
             (d) => d.nidn === formData.nidn && d.id !== selectedDosen?.id
         );
         if (isDuplicate) {
@@ -50,11 +67,13 @@ const Dosen = () => {
         if (selectedDosen) {
             confirmUpdate(() => update({ id: selectedDosen.id, data: formData }));
             return true;
-        } try {
+        }
+
+        try {
             await store(formData);
             return true;
         } catch (error) {
-            return false;
+            return false; // toast error sudah ditampilkan oleh hook
         }
     };
 
@@ -63,6 +82,7 @@ const Dosen = () => {
             toastError("Data belum siap, coba lagi sebentar");
             return;
         }
+
         const dipakaiMk = matakuliah.some((mk) => mk.dosenId === id);
         const dipakaiKelas = kelas.some((k) => k.dosenId === id);
         if (dipakaiMk || dipakaiKelas) {
@@ -93,13 +113,37 @@ const Dosen = () => {
                         <Button onClick={() => refetch()}>Coba Lagi</Button>
                     </div>
                 ) : (
-                    <DosenTable
-                        dosen={dosen}
-                        openEditModal={openEditModal}
-                        onDelete={handleDelete}
-                        canUpdate={can("update")}
-                        canDelete={can("delete")}
-                    />
+                    <>
+                        <TableToolbar
+                            search={pg.search}
+                            onSearchChange={pg.setSearch}
+                            searchPlaceholder="Cari nama atau NIDN..."
+                            sortOptions={SORT_OPTIONS}
+                            sortBy={pg.sortBy}
+                            onSortByChange={pg.setSortBy}
+                            sortOrder={pg.sortOrder}
+                            onSortOrderChange={pg.setSortOrder}
+                            limit={pg.limit}
+                            onLimitChange={pg.setLimit}
+                        />
+
+                        <div className={isFetching ? "opacity-60 transition-opacity" : ""}>
+                            <DosenTable
+                                dosen={result.data}
+                                openEditModal={openEditModal}
+                                onDelete={handleDelete}
+                                canUpdate={can("update")}
+                                canDelete={can("delete")}
+                            />
+                        </div>
+
+                        <Pagination
+                            page={pg.page}
+                            limit={pg.limit}
+                            total={result.total}
+                            onPageChange={pg.setPage}
+                        />
+                    </>
                 )}
             </Card>
 

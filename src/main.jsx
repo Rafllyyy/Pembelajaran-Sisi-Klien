@@ -22,7 +22,7 @@ import Users from "@/Pages/Admin/Users/Users";
 import Dosen from "@/Pages/Admin/Dosen/Dosen";
 import Matakuliah from "@/Pages/Admin/Matakuliah/Matakuliah";
 import Kelas from "@/Pages/Admin/Kelas/Kelas";
-import KRS from "@/Pages/Admin/KRS/KRS";
+import KRS from "@/Pages/Admin/Krs/Krs";
 
 const queryClient = new QueryClient({
     defaultOptions: { queries: { staleTime: 30 * 1000, retry: 1 } },

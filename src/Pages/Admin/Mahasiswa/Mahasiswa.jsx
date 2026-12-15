@@ -4,23 +4,37 @@ import { toastError } from "@/Utils/Helpers/ToastHelpers";
 import { confirmDelete, confirmUpdate } from "@/Utils/Helpers/SwalHelpers";
 import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
 import {
-    useMahasiswa, useStoreMahasiswa, useUpdateMahasiswa, useDeleteMahasiswa,
+    useMahasiswa, useMahasiswaPage, useStoreMahasiswa, useUpdateMahasiswa, useDeleteMahasiswa,
 } from "@/Utils/Hooks/useMahasiswa";
 import { useKrs } from "@/Utils/Hooks/useKrs";
-
+import { usePagination } from "@/Utils/Hooks/usePagination";
 
 import Card from "@/Pages/Admin/Components/Card";
 import Heading from "@/Pages/Admin/Components/Heading";
 import Button from "@/Pages/Admin/Components/Button";
+import TableToolbar from "@/Pages/Admin/Components/TableToolbar";
+import Pagination from "@/Pages/Admin/Components/Pagination";
 import MahasiswaTable from "@/Pages/Admin/Mahasiswa/MahasiswaTable";
 import MahasiswaModal from "@/Pages/Admin/Mahasiswa/MahasiswaModal";
+
+const SORT_OPTIONS = [
+    { value: "nama", label: "Nama" },
+    { value: "nim", label: "NIM" },
+];
 
 const Mahasiswa = () => {
     const navigate = useNavigate();
     const { user } = useAuthStateContext();
     const can = (action) => user.permission.includes(`mahasiswa.${action}`);
 
-    const { data: mahasiswa = [], isLoading, isError, refetch } = useMahasiswa();
+    const pg = usePagination({ sortBy: "nama", limit: 5 });
+
+    const {
+        data: result = { data: [], total: 0 },
+        isLoading, isFetching, isError, refetch,
+    } = useMahasiswaPage(pg.query);
+
+    const { data: semuaMahasiswa = [] } = useMahasiswa();
     const { data: krs = [], isLoading: loadingKrs } = useKrs();
 
     const { mutateAsync: store } = useStoreMahasiswa();
@@ -46,7 +60,7 @@ const Mahasiswa = () => {
             toastError("NIM dan Nama wajib diisi");
             return false;
         }
-        const isDuplicate = mahasiswa.some(
+        const isDuplicate = semuaMahasiswa.some(
             (m) => m.nim === formData.nim && m.id !== selectedMahasiswa?.id
         );
         if (isDuplicate) {
@@ -86,9 +100,10 @@ const Mahasiswa = () => {
                 <div className="flex justify-between items-center mb-4">
                     <Heading as="h2" className="mb-0 text-left">Daftar Mahasiswa</Heading>
                     {can("create") && (
-                        <Button onClick={() => openAddModal()}>+ Tambah Mahasiswa</Button>
+                        <Button onClick={openAddModal}>+ Tambah Mahasiswa</Button>
                     )}
                 </div>
+
                 {!can("read") ? (
                     <p className="text-center text-gray-500">Kamu tidak punya izin untuk melihat data ini.</p>
                 ) : isLoading ? (
@@ -99,14 +114,38 @@ const Mahasiswa = () => {
                         <Button onClick={() => refetch()}>Coba Lagi</Button>
                     </div>
                 ) : (
-                    <MahasiswaTable
-                        mahasiswa={mahasiswa}
-                        openEditModal={openEditModal}
-                        onDelete={handleDelete}
-                        onDetail={(nim) => navigate(`/admin/mahasiswa/${nim}`)}
-                        canUpdate={can("update")}
-                        canDelete={can("delete")}
-                    />
+                    <>
+                        <TableToolbar
+                            search={pg.search}
+                            onSearchChange={pg.setSearch}
+                            searchPlaceholder="Cari nama atau NIM..."
+                            sortOptions={SORT_OPTIONS}
+                            sortBy={pg.sortBy}
+                            onSortByChange={pg.setSortBy}
+                            sortOrder={pg.sortOrder}
+                            onSortOrderChange={pg.setSortOrder}
+                            limit={pg.limit}
+                            onLimitChange={pg.setLimit}
+                        />
+
+                        <div className={isFetching ? "opacity-60 transition-opacity" : ""}>
+                            <MahasiswaTable
+                                mahasiswa={result.data}
+                                openEditModal={openEditModal}
+                                onDelete={handleDelete}
+                                onDetail={(nim) => navigate(`/admin/mahasiswa/${nim}`)}
+                                canUpdate={can("update")}
+                                canDelete={can("delete")}
+                            />
+                        </div>
+
+                        <Pagination
+                            page={pg.page}
+                            limit={pg.limit}
+                            total={result.total}
+                            onPageChange={pg.setPage}
+                        />
+                    </>
                 )}
             </Card>
 

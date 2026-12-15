@@ -1,12 +1,21 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { getAllDosen, storeDosen, updateDosen, deleteDosen } from "@/Utils/Apis/DosenApi";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { selectPage } from "@/Utils/Helpers/PaginationHelpers";
 
 export const useDosen = () =>
     useQuery({
-        queryKey: ["dosen"],
-        queryFn: getAllDosen,
+        queryKey: ["dosen", "all"],
+        queryFn: () => getAllDosen(),
         select: (res) => res?.data ?? [],
+    });
+
+export const useDosenPage = (query = {}) =>
+    useQuery({
+        queryKey: ["dosen", "page", query],
+        queryFn: () => getAllDosen(query),
+        select: selectPage,
+        placeholderData: keepPreviousData,
     });
 
 export const useStoreDosen = () => {

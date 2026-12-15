@@ -1,12 +1,21 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { getAllKelas, storeKelas, updateKelas, deleteKelas } from "@/Utils/Apis/KelasApi";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { selectPage } from "@/Utils/Helpers/PaginationHelpers";
 
 export const useKelas = () =>
     useQuery({
-        queryKey: ["kelas"],
-        queryFn: getAllKelas,
+        queryKey: ["kelas", "all"],
+        queryFn: () => getAllKelas(),
         select: (res) => res?.data ?? [],
+    });
+
+export const useKelasPage = (query = {}) =>
+    useQuery({
+        queryKey: ["kelas", "page", query],
+        queryFn: () => getAllKelas(query),
+        select: selectPage,
+        placeholderData: keepPreviousData,
     });
 
 export const useStoreKelas = () => {

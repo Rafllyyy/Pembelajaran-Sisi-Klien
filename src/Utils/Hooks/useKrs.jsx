@@ -1,12 +1,22 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { getAllKrs, storeKrs, deleteKrs } from "@/Utils/Apis/KrsApi";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { selectPage } from "@/Utils/Helpers/PaginationHelpers";
 
 export const useKrs = () =>
     useQuery({
-        queryKey: ["krs"],
-        queryFn: getAllKrs,
+        queryKey: ["krs", "all"],
+        queryFn: () => getAllKrs(),
         select: (res) => res?.data ?? [],
+    });
+
+export const useKrsPage = (query = {}, options = {}) =>
+    useQuery({
+        queryKey: ["krs", "page", query],
+        queryFn: () => getAllKrs(query),
+        select: selectPage,
+        placeholderData: keepPreviousData,
+        ...options,
     });
 
 export const useStoreKrs = () => {

@@ -13,5 +13,290 @@
     "id": 3,
     "mahasiswaId": 1,
     "kelasId": 3
+  },
+  {
+    "id": 4,
+    "mahasiswaId": 1,
+    "kelasId": 4
+  },
+  {
+    "id": 5,
+    "mahasiswaId": 2,
+    "kelasId": 4
+  },
+  {
+    "id": 6,
+    "mahasiswaId": 4,
+    "kelasId": 4
+  },
+  {
+    "id": 7,
+    "mahasiswaId": 5,
+    "kelasId": 4
+  },
+  {
+    "id": 8,
+    "mahasiswaId": 6,
+    "kelasId": 4
+  },
+  {
+    "id": 9,
+    "mahasiswaId": 1,
+    "kelasId": 10
+  },
+  {
+    "id": 10,
+    "mahasiswaId": 1,
+    "kelasId": 11
+  },
+  {
+    "id": 11,
+    "mahasiswaId": 2,
+    "kelasId": 12
+  },
+  {
+    "id": 12,
+    "mahasiswaId": 4,
+    "kelasId": 6
+  },
+  {
+    "id": 13,
+    "mahasiswaId": 4,
+    "kelasId": 1
+  },
+  {
+    "id": 14,
+    "mahasiswaId": 5,
+    "kelasId": 3
+  },
+  {
+    "id": 15,
+    "mahasiswaId": 6,
+    "kelasId": 12
+  },
+  {
+    "id": 16,
+    "mahasiswaId": 7,
+    "kelasId": 14
+  },
+  {
+    "id": 17,
+    "mahasiswaId": 7,
+    "kelasId": 6
+  },
+  {
+    "id": 18,
+    "mahasiswaId": 7,
+    "kelasId": 1
+  },
+  {
+    "id": 19,
+    "mahasiswaId": 8,
+    "kelasId": 9
+  },
+  {
+    "id": 20,
+    "mahasiswaId": 8,
+    "kelasId": 2
+  },
+  {
+    "id": 21,
+    "mahasiswaId": 9,
+    "kelasId": 3
+  },
+  {
+    "id": 22,
+    "mahasiswaId": 10,
+    "kelasId": 8
+  },
+  {
+    "id": 23,
+    "mahasiswaId": 10,
+    "kelasId": 12
+  },
+  {
+    "id": 24,
+    "mahasiswaId": 11,
+    "kelasId": 2
+  },
+  {
+    "id": 25,
+    "mahasiswaId": 11,
+    "kelasId": 9
+  },
+  {
+    "id": 26,
+    "mahasiswaId": 13,
+    "kelasId": 6
+  },
+  {
+    "id": 27,
+    "mahasiswaId": 14,
+    "kelasId": 2
+  },
+  {
+    "id": 28,
+    "mahasiswaId": 14,
+    "kelasId": 15
+  },
+  {
+    "id": 29,
+    "mahasiswaId": 15,
+    "kelasId": 6
+  },
+  {
+    "id": 30,
+    "mahasiswaId": 15,
+    "kelasId": 2
+  },
+  {
+    "id": 31,
+    "mahasiswaId": 15,
+    "kelasId": 10
+  },
+  {
+    "id": 32,
+    "mahasiswaId": 16,
+    "kelasId": 7
+  },
+  {
+    "id": 33,
+    "mahasiswaId": 16,
+    "kelasId": 9
+  },
+  {
+    "id": 34,
+    "mahasiswaId": 17,
+    "kelasId": 2
+  },
+  {
+    "id": 35,
+    "mahasiswaId": 18,
+    "kelasId": 12
+  },
+  {
+    "id": 36,
+    "mahasiswaId": 18,
+    "kelasId": 8
+  },
+  {
+    "id": 37,
+    "mahasiswaId": 18,
+    "kelasId": 9
+  },
+  {
+    "id": 38,
+    "mahasiswaId": 19,
+    "kelasId": 5
+  },
+  {
+    "id": 39,
+    "mahasiswaId": 19,
+    "kelasId": 1
+  },
+  {
+    "id": 40,
+    "mahasiswaId": 20,
+    "kelasId": 10
+  },
+  {
+    "id": 41,
+    "mahasiswaId": 20,
+    "kelasId": 9
+  },
+  {
+    "id": 42,
+    "mahasiswaId": 20,
+    "kelasId": 3
+  },
+  {
+    "id": 43,
+    "mahasiswaId": 22,
+    "kelasId": 8
+  },
+  {
+    "id": 44,
+    "mahasiswaId": 22,
+    "kelasId": 12
+  },
+  {
+    "id": 45,
+    "mahasiswaId": 23,
+    "kelasId": 2
+  },
+  {
+    "id": 46,
+    "mahasiswaId": 24,
+    "kelasId": 14
+  },
+  {
+    "id": 47,
+    "mahasiswaId": 24,
+    "kelasId": 12
+  },
+  {
+    "id": 48,
+    "mahasiswaId": 24,
+    "kelasId": 8
+  },
+  {
+    "id": 49,
+    "mahasiswaId": 25,
+    "kelasId": 2
+  },
+  {
+    "id": 50,
+    "mahasiswaId": 25,
+    "kelasId": 6
+  },
+  {
+    "id": 51,
+    "mahasiswaId": 25,
+    "kelasId": 5
+  },
+  {
+    "id": 52,
+    "mahasiswaId": 26,
+    "kelasId": 3
+  },
+  {
+    "id": 53,
+    "mahasiswaId": 27,
+    "kelasId": 8
+  },
+  {
+    "id": 54,
+    "mahasiswaId": 27,
+    "kelasId": 5
+  },
+  {
+    "id": 55,
+    "mahasiswaId": 27,
+    "kelasId": 6
+  },
+  {
+    "id": 56,
+    "mahasiswaId": 28,
+    "kelasId": 9
+  },
+  {
+    "id": 57,
+    "mahasiswaId": 28,
+    "kelasId": 11
+  },
+  {
+    "id": 58,
+    "mahasiswaId": 28,
+    "kelasId": 8
+  },
+  {
+    "id": 59,
+    "mahasiswaId": 29,
+    "kelasId": 3
+  },
+  {
+    "id": 60,
+    "mahasiswaId": 29,
+    "kelasId": 5
   }
 ]

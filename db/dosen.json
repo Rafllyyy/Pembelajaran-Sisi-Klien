@@ -1,23 +1,107 @@
 [
-    {
-        "id": 1,
-        "nidn": "0611078801",
-        "nama": "Budi Santoso",
-        "email": "budi@dosen.id",
-        "status": true
-    },
-    {
-        "id": 2,
-        "nidn": "0622058502",
-        "nama": "Siti Rahmawati",
-        "email": "siti@dosen.id",
-        "status": true
-    },
-    {
-        "id": 3,
-        "nidn": "0630098003",
-        "nama": "Heribertus Himawan",
-        "email": "himawan@dosen.id",
-        "status": false
-    }
+  {
+    "id": 1,
+    "nidn": "0611078801",
+    "nama": "Budi Santoso",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 2,
+    "nidn": "0622058502",
+    "nama": "Siti Rahmawati",
+    "email": "siti@dosen.id",
+    "status": true
+  },
+  {
+    "id": 3,
+    "nidn": "0630098003",
+    "nama": "Heribertus Himawan",
+    "email": "himawan@dosen.id",
+    "status": false
+  },
+  {
+    "id": 4,
+    "nidn": "0611050001",
+    "nama": "Dr. Agus Setiawan, M.Kom",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 5,
+    "nidn": "0611050002",
+    "nama": "Prof. Budi Hartono, Ph.D",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 6,
+    "nidn": "0611050003",
+    "nama": "Siti Rahmawati, M.T.",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 7,
+    "nidn": "0611050004",
+    "nama": "Ir. Chandra Wijaya, M.Sc",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 8,
+    "nidn": "0611050005",
+    "nama": "Dian Purnamasari, M.Cs",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 9,
+    "nidn": "0611050006",
+    "nama": "Eko Prasetyo, M.Kom",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 10,
+    "nidn": "0611050007",
+    "nama": "Fitri Handayani, M.Kom",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 11,
+    "nidn": "0611050008",
+    "nama": "Gunawan Santoso, Ph.D",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 12,
+    "nidn": "0611050009",
+    "nama": "Hesti Wulandari, M.T.",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 13,
+    "nidn": "0611050010",
+    "nama": "Indra Kusuma, M.Kom",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 14,
+    "nidn": "0611050011",
+    "nama": "Joko Susilo, M.Cs",
+    "email": "budi@dosen.id",
+    "status": true
+  },
+  {
+    "id": 15,
+    "nidn": "0611050012",
+    "nama": "Lina Marlina, M.Kom",
+    "email": "budi@dosen.id",
+    "status": true
+  }
 ]

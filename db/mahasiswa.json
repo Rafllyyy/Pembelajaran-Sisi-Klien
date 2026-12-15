@@ -16,5 +16,167 @@
     "nim": "20211003",
     "nama": "Ahmad Fauzi",
     "status": false
+  },
+  {
+    "id": 4,
+    "nim": "20211004",
+    "nama": "Rizky Pratama",
+    "status": true
+  },
+  {
+    "id": 5,
+    "nim": "20211005",
+    "nama": "Dewi Lestari",
+    "status": true
+  },
+  {
+    "id": 6,
+    "nim": "20211006",
+    "nama": "Andi Wijaya",
+    "status": true
+  },
+  {
+    "id": 7,
+    "nim": "20211007",
+    "nama": "Putri Maharani",
+    "status": true
+  },
+  {
+    "id": 8,
+    "nim": "20211008",
+    "nama": "Fajar Nugroho",
+    "status": true
+  },
+  {
+    "id": 9,
+    "nim": "20211009",
+    "nama": "Nur Aisyah",
+    "status": true
+  },
+  {
+    "id": 10,
+    "nim": "20211010",
+    "nama": "Bagas Saputra",
+    "status": true
+  },
+  {
+    "id": 11,
+    "nim": "20211011",
+    "nama": "Citra Ayu Anjani",
+    "status": true
+  },
+  {
+    "id": 12,
+    "nim": "20211012",
+    "nama": "Dimas Prakoso",
+    "status": false
+  },
+  {
+    "id": 13,
+    "nim": "20211013",
+    "nama": "Eka Wulandari",
+    "status": true
+  },
+  {
+    "id": 14,
+    "nim": "20211014",
+    "nama": "Farhan Hidayat",
+    "status": true
+  },
+  {
+    "id": 15,
+    "nim": "20211015",
+    "nama": "Galuh Permata",
+    "status": true
+  },
+  {
+    "id": 16,
+    "nim": "20211016",
+    "nama": "Hendra Kurniawan",
+    "status": true
+  },
+  {
+    "id": 17,
+    "nim": "20211017",
+    "nama": "Intan Permatasari",
+    "status": true
+  },
+  {
+    "id": 18,
+    "nim": "20211018",
+    "nama": "Joko Santoso",
+    "status": true
+  },
+  {
+    "id": 19,
+    "nim": "20211019",
+    "nama": "Kartika Sari",
+    "status": true
+  },
+  {
+    "id": 20,
+    "nim": "20211020",
+    "nama": "Lutfi Ramadhan",
+    "status": true
+  },
+  {
+    "id": 21,
+    "nim": "20211021",
+    "nama": "Maya Anggraini",
+    "status": false
+  },
+  {
+    "id": 22,
+    "nim": "20211022",
+    "nama": "Naufal Akbar",
+    "status": true
+  },
+  {
+    "id": 23,
+    "nim": "20211023",
+    "nama": "Okta Maulana",
+    "status": true
+  },
+  {
+    "id": 24,
+    "nim": "20211024",
+    "nama": "Prasetyo Adi",
+    "status": true
+  },
+  {
+    "id": 25,
+    "nim": "20211025",
+    "nama": "Qori Amalia",
+    "status": true
+  },
+  {
+    "id": 26,
+    "nim": "20211026",
+    "nama": "Rina Marlina",
+    "status": true
+  },
+  {
+    "id": 27,
+    "nim": "20211027",
+    "nama": "Satria Wibowo",
+    "status": true
+  },
+  {
+    "id": 28,
+    "nim": "20211028",
+    "nama": "Tika Handayani",
+    "status": true
+  },
+  {
+    "id": 29,
+    "nim": "20211029",
+    "nama": "Umar Faruq",
+    "status": true
+  },
+  {
+    "id": 30,
+    "nim": "20211030",
+    "nama": "Vina Oktaviani",
+    "status": false
   }
 ]

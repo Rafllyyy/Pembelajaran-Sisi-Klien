@@ -1,18 +1,114 @@
 [
-    {
-        "id": 1,
-        "kode": "TI101",
-        "nama": "Pemrograman Sisi Server",
-        "sks": 3,
-        "semester": 4,
-        "dosenId": 1
-    },
-    {
-        "id": 2,
-        "kode": "TI102",
-        "nama": "Sistem Informasi",
-        "sks": 3,
-        "semester": 5,
-        "dosenId": 2
-    }
+  {
+    "id": 1,
+    "kode": "TI101",
+    "nama": "Pemrograman Sisi Server",
+    "sks": 3,
+    "semester": 4,
+    "dosenId": 1
+  },
+  {
+    "id": 2,
+    "kode": "TI102",
+    "nama": "Sistem Informasi",
+    "sks": 3,
+    "semester": 5,
+    "dosenId": 2
+  },
+  {
+    "id": 3,
+    "kode": "A11.5101",
+    "nama": "Algoritma dan Pemrograman",
+    "sks": 2,
+    "semester": 1,
+    "dosenId": 1
+  },
+  {
+    "id": 4,
+    "kode": "A11.5102",
+    "nama": "Struktur Data",
+    "sks": 3,
+    "semester": 2,
+    "dosenId": 2
+  },
+  {
+    "id": 5,
+    "kode": "A11.5103",
+    "nama": "Basis Data",
+    "sks": 3,
+    "semester": 3,
+    "dosenId": 3
+  },
+  {
+    "id": 6,
+    "kode": "A11.5104",
+    "nama": "Jaringan Komputer",
+    "sks": 4,
+    "semester": 4,
+    "dosenId": 4
+  },
+  {
+    "id": 7,
+    "kode": "A11.5105",
+    "nama": "Pemrograman Web",
+    "sks": 2,
+    "semester": 5,
+    "dosenId": 5
+  },
+  {
+    "id": 8,
+    "kode": "A11.5106",
+    "nama": "Sistem Operasi",
+    "sks": 3,
+    "semester": 6,
+    "dosenId": 6
+  },
+  {
+    "id": 9,
+    "kode": "A11.5107",
+    "nama": "Rekayasa Perangkat Lunak",
+    "sks": 3,
+    "semester": 7,
+    "dosenId": 7
+  },
+  {
+    "id": 10,
+    "kode": "A11.5108",
+    "nama": "Kecerdasan Buatan",
+    "sks": 4,
+    "semester": 8,
+    "dosenId": 8
+  },
+  {
+    "id": 11,
+    "kode": "A11.5109",
+    "nama": "Interaksi Manusia dan Komputer",
+    "sks": 2,
+    "semester": 1,
+    "dosenId": 9
+  },
+  {
+    "id": 12,
+    "kode": "A11.5110",
+    "nama": "Keamanan Informasi",
+    "sks": 3,
+    "semester": 2,
+    "dosenId": 10
+  },
+  {
+    "id": 13,
+    "kode": "A11.5111",
+    "nama": "Pemrograman Mobile",
+    "sks": 3,
+    "semester": 3,
+    "dosenId": 11
+  },
+  {
+    "id": 14,
+    "kode": "A11.5112",
+    "nama": "Data Mining",
+    "sks": 4,
+    "semester": 4,
+    "dosenId": 12
+  }
 ]

@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import {
     getAllMahasiswa,
     storeMahasiswa,
@@ -6,12 +6,21 @@ import {
     deleteMahasiswa,
 } from "@/Utils/Apis/MahasiswaApi";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { selectPage } from "@/Utils/Helpers/PaginationHelpers";
 
 export const useMahasiswa = () =>
     useQuery({
-        queryKey: ["mahasiswa"],
-        queryFn: getAllMahasiswa,
+        queryKey: ["mahasiswa", "all"],
+        queryFn: () => getAllMahasiswa(),
         select: (res) => res?.data ?? [],
+    });
+
+export const useMahasiswaPage = (query = {}) =>
+    useQuery({
+        queryKey: ["mahasiswa", "page", query],
+        queryFn: () => getAllMahasiswa(query),
+        select: selectPage,
+        placeholderData: keepPreviousData,
     });
 
 export const useStoreMahasiswa = () => {

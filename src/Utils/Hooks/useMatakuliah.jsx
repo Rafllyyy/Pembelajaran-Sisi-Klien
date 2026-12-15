@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import {
     getAllMatakuliah,
     storeMatakuliah,
@@ -6,12 +6,21 @@ import {
     deleteMatakuliah,
 } from "@/Utils/Apis/MatakuliahApi";
 import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+import { selectPage } from "@/Utils/Helpers/PaginationHelpers";
 
 export const useMatakuliah = () =>
     useQuery({
-        queryKey: ["matakuliah"],
-        queryFn: getAllMatakuliah,
+        queryKey: ["matakuliah", "all"],
+        queryFn: () => getAllMatakuliah(),
         select: (res) => res?.data ?? [],
+    });
+
+export const useMatakuliahPage = (query = {}) =>
+    useQuery({
+        queryKey: ["matakuliah", "page", query],
+        queryFn: () => getAllMatakuliah(query),
+        select: selectPage,
+        placeholderData: keepPreviousData,
     });
 
 export const useStoreMatakuliah = () => {
